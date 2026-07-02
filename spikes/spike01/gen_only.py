@@ -29,7 +29,7 @@ def main():
     norm = normalize_codeswitch(SCRIPT, pron)
     chunks = chunk_text(norm, max_chars=45, min_chars=16)
     print(f"[model] {MODEL}  chunks={len(chunks)}", flush=True)
-    be = VoxCPMBackend(model_id=MODEL, default_timesteps=30, retry_badcase=True)
+    be = VoxCPMBackend(model_id=MODEL, default_timesteps=30, retry_badcase=True, normalize=False)
     clips = []
     t0 = time.time()
     for i, c in enumerate(chunks):

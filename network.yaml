@@ -25,7 +25,7 @@ tts:
   model_id: "openbmb/VoxCPM-0.5B"   # Phase A 實測選定（可改 VoxCPM2）
   inference_timesteps: 30
   cfg_value: 2.0
-  normalize: true
+  normalize: false          # 我們自己用 wetext 展開數字，模型不再重複 TN（避免 retry_badcase 誤判）
   asr_model: "large-v3"             # audio_qc 驗證用；可換 medium 加速
   max_attempts: 4
 

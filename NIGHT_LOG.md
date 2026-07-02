@@ -25,3 +25,8 @@ Tony 授權整晚無限 token 自主完成：one-liner → 各 agent 執行 → 
 - ✅ **live agent 鏈 dry-run 跑通**:research 上網抓 4441 字真素材,選出當期洞見主題「HBM 從救世主變風險」→ factcheck(標 5 notes)→ outline(8段)→ script(8段, 人設到位、謹慎標註未證實數字)→ quality_gate ✅ → auto-approve。artifacts 在 shows/tech-invest/episodes/2026-07-02/。
 - ✅ 全 pipeline 程式碼 + 單元測試(config/llm/agents/quality_gate/synth/transcript/encode)。
 - [進行中] 鎖定 0.5B 咬字 → 跑完整 end-to-end 產出 episode.mp3。
+
+### TTS 穩定性除錯（關鍵）
+- **崩潰根因**：VoxCPM 用 torchaudio、faster-whisper 用 PyAV，兩份 libav 在同進程衝突 → 靜默崩潰。**解法：ASR 跑獨立子進程**（`transcribe_isolated`/`asr_cli`）。
+- **retry_badcase 打轉根因**：`normalize=True` 把「154%」展開成「百分之一百五十四」，音檔比源字數長 → `audio_text_ratio` 假性 badcase → 無限重試。**解法：自己用 wetext 先展開數字（`normalize_codeswitch(expand_nums=True)`），模型 `normalize=False`**，文字與語音對齊，retry_badcase 不再誤判。
+- 定案 TTS 組合：**0.5B + ts30 + retry_badcase=True + 模型 normalize=False + wetext 展開 + medium chunk(≤45) + crossfade 拼接 + peak −1dB**；audio_qc 用隔離 ASR 出 CER 報告（best-effort）。
