@@ -1,0 +1,41 @@
+{
+  "topic_title": "HBM 從救世主變風險：記憶體這次可能才是 AI 循環的關鍵變數",
+  "hook": "通用 DRAM 的利潤率居然反超了 HBM——這在半年前根本不可想像，而它可能是 AI 資本支出退燒的第一個訊號。",
+  "summary": "NVIDIA Q1 FY2027 資料中心營收 752 億美元、年增 92%，AI 基建看似無敵。但供應鏈另一端出現裂縫：SK hynix 傳放緩 HBM4、NVIDIA Rubin 傳砍產能，美光單日暴跌 13%。記憶體從 AI 最大受惠者，正變成整個循環最敏感的壓力測試點。",
+  "points": [
+    {
+      "claim": "NVIDIA 依然在燒錢派對的正中央",
+      "detail": "FY2027 Q1 單季營收創紀錄 816 億美元、年增 85%，其中資料中心 752 億美元、年增 92%。同時宣布 800 億美元庫藏股，季度股息從 0.01 美元暴漲到 0.25 美元（24 倍）。",
+      "source_url": "https://investor.nvidia.com/financial-info/financial-reports/default.aspx"
+    },
+    {
+      "claim": "雲端四巨頭的 CapEx 已進入「國家級基建」規模",
+      "detail": "2026 年 Google、Microsoft、Meta、Amazon 的 AI 相關資本支出預估超過 6,000 億美元；有分析稱大型雲端業者 CapEx 計畫接近 7,000 億美元。這是 NVIDIA 需求的直接來源，也是最該盯的先行指標。",
+      "source_url": "https://havingchien.substack.com/p/ai-613"
+    },
+    {
+      "claim": "供應鏈出現第一道裂縫：HBM 開始鬆動",
+      "detail": "2026 年 6 月傳 NVIDIA Rubin 砍產能、SK hynix 放緩 HBM4，美股盤中美光單日跌 13%、西部數據跌 8.4%。更關鍵的是通用 DRAM 利潤率反超 HBM，促使 SK hynix 重新配置產能。",
+      "source_url": "https://www.moomoo.com/news/post/71915038/memory-stocks-plunge-korean-media-nvidia-s-rubin-expected-to"
+    },
+    {
+      "claim": "高盛示警記憶體三大風險，市場開始問「AI 何時真正賺錢」",
+      "detail": "2026 年 6 月高盛對記憶體發出三大風險警告；同時 OpenAI 為對抗 Anthropic 調降部分模型服務價格，讓投資人質疑 AI 產業獲利穩定性，衝擊對基建投資的信心。",
+      "source_url": "https://news.ebc.net.tw/news/business/558922"
+    },
+    {
+      "claim": "記憶體漲價正外溢，反噬消費電子",
+      "detail": "AI 資料中心把 HBM 需求推升（有報導稱 HBM 需求年增約 210%），排擠一般記憶體產能，導致 2026 年記憶體價格飆漲，開始威脅消費性電子需求。SK hynix 市值一度超越三星、成南韓最有價值公司。",
+      "source_url": "https://crosswisenews.com/memory-price-surge-ai-data-centers-consumer-electronics-2026/"
+    }
+  ],
+  "sources": [
+    "https://investor.nvidia.com/financial-info/financial-reports/default.aspx",
+    "https://www.blocktempo.com/nvidia-q1-fy2027-earnings-revenue-81b-dividend-hike/",
+    "https://havingchien.substack.com/p/ai-613",
+    "https://www.moomoo.com/news/post/71915038/memory-stocks-plunge-korean-media-nvidia-s-rubin-expected-to",
+    "https://news.ebc.net.tw/news/business/558922",
+    "https://crosswisenews.com/memory-price-surge-ai-data-centers-consumer-electronics-2026/",
+    "https://money.udn.com/money/story/5599/9391537"
+  ]
+}

@@ -1,4 +1,4 @@
-from autopodcast.text.chunk import chunk_text
+from autopodcast.text.chunk import chunk_text, chunk_sentences
 
 
 def test_empty_returns_empty():
@@ -33,3 +33,35 @@ def test_tiny_trailing_fragment_merged():
 def test_every_chunk_ends_with_terminator():
     out = chunk_text("第一句，還有一點，然後結束。接著第二句也結束。", max_chars=12)
     assert all(c[-1] in "。！？!?." for c in out)
+
+
+# --- chunk_sentences：一句一段（VoxCPM 穩定性關鍵） ---
+
+def test_sentences_one_per_chunk():
+    out = chunk_sentences("第一句話。第二句話！第三句話？")
+    assert out == ["第一句話。", "第二句話！", "第三句話？"]
+
+
+def test_sentences_empty():
+    assert chunk_sentences("") == []
+    assert chunk_sentences("   ") == []
+
+
+def test_sentences_terminator_appended():
+    assert chunk_sentences("沒有句號的一句") == ["沒有句號的一句。"]
+
+
+def test_sentences_overlong_split_by_clause():
+    # 一個超長句（無句末標點、只有逗號）→ 依從句切，每段不超過 max_chars
+    text = "，".join([f"子句{i}內容有點長度" for i in range(10)]) + "。"
+    out = chunk_sentences(text, max_chars=30)
+    assert all(len(c) <= 30 + 1 for c in out)
+    # 內容保留（去掉補上的標點後）
+    joined = "".join(c.rstrip("。，") for c in out)
+    assert "子句0內容有點長度" in joined and "子句9內容有點長度" in joined
+
+
+def test_sentences_tiny_merged_into_previous():
+    # 過短的碎句併入前一句，避免對 TTS 丟極短輸入
+    out = chunk_sentences("這是完整的一句話。好。", min_chars=4)
+    assert out == ["這是完整的一句話。好。"]

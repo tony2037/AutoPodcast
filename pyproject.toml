@@ -7,6 +7,10 @@ dependencies = [
     "numpy>=1.26,<2.2",
     "soundfile>=0.12",
     "pyyaml>=6.0",
+    "pydantic>=2.13.4",
+    "anthropic>=0.115.1",
+    "python-dotenv>=1.2.2",
+    "ddgs>=9.14.4",
 ]
 
 [project.optional-dependencies]
@@ -17,6 +21,9 @@ dev = [
     "faster-whisper>=1.2.1",
     "pytest>=8.0",
 ]
+
+[project.scripts]
+autopod = "autopodcast.run_daily:main"
 
 [build-system]
 requires = ["hatchling"]

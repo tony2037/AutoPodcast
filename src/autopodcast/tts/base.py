@@ -10,6 +10,8 @@ class TTSRequest:
     ref_wav_path: str
     ref_text: str | None = None
     seed: int | None = None
+    timesteps: int | None = None   # VoxCPM inference_timesteps（None → backend 預設）
+    cfg: float | None = None       # VoxCPM cfg_value（None → backend 預設）
 
 
 @dataclass

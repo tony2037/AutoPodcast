@@ -1,0 +1,194 @@
+"""AutoPodcast orchestrator（one-liner 入口）。
+用法：uv run python -m autopodcast.run_daily [--show tech-invest] [--auto-approve] [--dry-run] ...
+不做 RSS/上傳；產出 episode.mp3 + 逐字稿 + 各 agent artifact。
+"""
+from __future__ import annotations
+import argparse
+import datetime as _dt
+import json
+from pathlib import Path
+
+import soundfile as sf
+from pydantic import BaseModel
+
+from autopodcast.config import load_env, load_show, ShowContext
+from autopodcast.llm.anthropic_client import AnthropicClient
+from autopodcast.research_web import gather_material
+from autopodcast.agents import (
+    run_research, run_factcheck, run_outline, run_script, run_metadata,
+)
+from autopodcast.models import Transcript
+from autopodcast.quality_gate import check_quality
+from autopodcast.synth import synthesize_transcript
+from autopodcast.audio.asr import transcribe
+from autopodcast.audio.encode import to_mp3, duration_seconds
+from autopodcast.transcript import layout_units, build_srt, build_vtt, build_chapters
+from autopodcast.tts.voxcpm_backend import VoxCPMBackend
+
+SEED_QUERIES = [
+    "NVIDIA 財報 最新 資料中心",
+    "AI 晶片 投資 2026",
+    "科技巨頭 資本支出 AI 資料中心",
+    "半導體 供應鏈 HBM 需求",
+]
+
+
+def _write_json(path: Path, obj) -> None:
+    data = obj.model_dump() if isinstance(obj, BaseModel) else obj
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--show", default="tech-invest")
+    ap.add_argument("--date", default=None, help="episode id，預設今天")
+    ap.add_argument("--auto-approve", action="store_true", help="跳過人工審稿閘（無人值守）")
+    ap.add_argument("--dry-run", action="store_true", help="只到逐字稿，不跑 TTS")
+    ap.add_argument("--skip-web", action="store_true", help="不做網路搜尋")
+    ap.add_argument("--model", default=None, help="覆寫預設 LLM 模型")
+    args = ap.parse_args()
+
+    load_env()
+    ctx = load_show(args.show)
+    ep_id = args.date or _dt.date.today().isoformat()
+    ep_dir = ctx.episode_dir(ep_id)
+    log_path = ep_dir / "run.log"
+    log_lines: list[str] = []
+
+    def log(msg: str) -> None:
+        print(msg, flush=True)
+        log_lines.append(msg)
+        log_path.write_text("\n".join(log_lines) + "\n")
+
+    log(f"════ AutoPodcast :: {ctx.show['title']} :: {ep_id} ════")
+
+    default_model = args.model or ctx.network["llm"]["default_model"]
+    llm = AnthropicClient(default_model=default_model)
+
+    # 1) research（含 live web）
+    material = ""
+    if not args.skip_web:
+        log("① research：上網蒐集素材（DuckDuckGo）…")
+        material = gather_material(SEED_QUERIES, max_results=4)
+        log(f"   取得素材 {len(material)} 字")
+    log("① research：選題 + 整理…")
+    research = run_research(ctx, llm, material)
+    _write_json(ep_dir / "research.json", research)
+    log(f"   選題：{research.topic_title}")
+    log(f"   鉤子：{research.hook}")
+
+    # 2) factcheck
+    log("② factcheck：查核…")
+    factcheck = run_factcheck(ctx, llm, research)
+    _write_json(ep_dir / "factcheck.json", factcheck)
+    log(f"   safe_to_use={factcheck.safe_to_use} notes={len(factcheck.notes)}")
+
+    # 3) outline
+    log("③ outline：編排段落…")
+    outline = run_outline(ctx, llm, research)
+    _write_json(ep_dir / "outline.json", outline)
+    log(f"   段落數={len(outline.segments)}")
+
+    # 4) script
+    log("④ script：寫逐字稿…")
+    draft = run_script(ctx, llm, outline, research, factcheck,
+                       target_minutes=ctx.show.get("target_duration_min", 4))
+    transcript = Transcript(
+        show_id=ctx.show_id, episode_id=ep_id, title_working=draft.title_working,
+        segments=draft.segments, ai_disclosure=ctx.network.get("ai_disclosure", ""),
+        approved=False,
+    )
+    _write_json(ep_dir / "transcript.json", transcript)
+    log(f"   工作標題：{draft.title_working}  段數={len(draft.segments)}")
+
+    # 5) 阻擋式品質閘
+    log("⑤ quality_gate：檢查…")
+    gate = check_quality(ctx, transcript)
+    _write_json(ep_dir / "quality_gate.json", {"passed": gate.passed, "issues": gate.issues})
+    if gate.passed:
+        log("   ✅ 通過")
+    else:
+        log(f"   ⚠️ 問題：{gate.issues}")
+        if not args.auto_approve:
+            log("   ✋ 品質閘未過且非 auto-approve，停在此。請修正或用 --auto-approve。")
+            return 1
+
+    # 6) 人工審稿閘
+    if args.auto_approve:
+        transcript.approved = True
+        _write_json(ep_dir / "transcript.json", transcript)
+        log("⑥ human gate：--auto-approve 自動核准。")
+    else:
+        log(f"⑥ human gate：請審閱 {ep_dir/'transcript.json'}，核准後用 --auto-approve 重跑。")
+        return 0
+
+    if args.dry_run:
+        log("--dry-run：到逐字稿為止，跳過 TTS。")
+        return 0
+
+    # 7) TTS（逐句 ASR 自癒）
+    tts_cfg = ctx.network.get("tts", {})
+    log(f"⑦ TTS：{tts_cfg.get('model_id')}（ASR 閘 {tts_cfg.get('asr_model')}）逐句合成…")
+    backend = VoxCPMBackend(
+        model_id=tts_cfg.get("model_id", "openbmb/VoxCPM-0.5B"),
+        default_timesteps=tts_cfg.get("inference_timesteps", 30),
+        default_cfg=tts_cfg.get("cfg_value", 2.0),
+        normalize=tts_cfg.get("normalize", True),
+    )
+    asr_model = tts_cfg.get("asr_model", "large-v3")
+
+    def tfn(audio, sr):
+        return transcribe(audio, model_size=asr_model, sample_rate=sr)
+
+    audio, sr, units, results = synthesize_transcript(
+        ctx, backend, transcript.segments, tfn, log=log)
+
+    # 8) 存 wav + 編 mp3
+    wav_path = ep_dir / "episode.wav"
+    sf.write(str(wav_path), audio, sr)
+    enc = ctx.network.get("audio", {}).get("encode", {})
+    mp3_path = ep_dir / "episode.mp3"
+    to_mp3(wav_path, mp3_path,
+           bitrate_kbps=enc.get("bitrate_kbps", 96),
+           channels=enc.get("channels", 1),
+           sample_rate=enc.get("sample_rate", 44100))
+    dur = duration_seconds(mp3_path)
+    log(f"⑧ 音檔：{mp3_path.name}  長度 {dur:.1f}s")
+
+    # 9) audio_qc
+    accepted = sum(1 for r in results if r.accepted)
+    mean_cer = sum(r.cer for r in results) / len(results) if results else 0.0
+    qc = {"chunks": len(results), "accepted": accepted,
+          "mean_cer": round(mean_cer, 3),
+          "detail": [{"text": r.text, "cer": round(r.cer, 2),
+                      "len_ratio": round(r.len_ratio, 2), "attempts": r.attempts,
+                      "accepted": r.accepted, "asr": r.asr_text} for r in results]}
+    _write_json(ep_dir / "audio_qc.json", qc)
+    log(f"⑨ audio_qc：接受 {accepted}/{len(results)}  平均 CER {mean_cer:.2f}")
+
+    # 10) metadata
+    log("⑩ metadata：標題/描述/shownotes…")
+    metadata = run_metadata(ctx, llm, transcript)
+    _write_json(ep_dir / "metadata.json", metadata)
+    (ep_dir / "shownotes.html").write_text(metadata.shownotes_html)
+    log(f"   標題：{metadata.title}")
+
+    # 11) 字幕 + 章節
+    role_labels = {s["type"]: s.get("label", s["type"])
+                   for s in ctx.show.get("episode_structure", [])}
+    su = layout_units(units, crossfade_s=ctx.network.get("audio", {}).get("crossfade_s", 0.15))
+    (ep_dir / "captions.srt").write_text(build_srt(su))
+    (ep_dir / "captions.vtt").write_text(build_vtt(su))
+    _write_json(ep_dir / "chapters.json", build_chapters(su, role_labels))
+    log("⑪ 字幕 captions.srt/.vtt + chapters.json")
+
+    log("════ 完成 ════")
+    log(f"產出目錄：{ep_dir}")
+    log(f"  節目音檔：episode.mp3（{dur:.1f}s）")
+    log(f"  逐字稿：transcript.json / captions.srt / captions.vtt")
+    log(f"  agent 產出：research/factcheck/outline/metadata.json")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

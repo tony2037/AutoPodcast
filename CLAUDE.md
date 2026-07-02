@@ -100,6 +100,25 @@ autopodcast/
 - **Apple §1.11 / Spotify**：AI 生成聲音**允許但須明確揭露**（音檔內 + metadata 都要）。克隆自己的聲音沒問題；禁止冒充他人。揭露字串進 config，強制加。
 - RSS：`guid` 永久不變（deterministic）；`podcast:guid` 用 feed URL 的 UUIDv5；enclosure 三屬性齊全含 byte length；`podcast:transcript`/`chapters`/`person`。
 
+## 夜間自主任務（2026-07-02 起，Tony 授權整晚無限 token）
+
+目標：one-liner 觸發 → 各 agent 真的執行 → 產出完整節目（音檔 + 逐字稿）。**不做 RSS/上傳**。全程 TDD、遇問題自行推敲修正、最後 end-to-end。
+
+### 憑證狀態（阻塞點）
+- 本機**無** `ANTHROPIC_API_KEY`/`ANTHROPIC_AUTH_TOKEN`，`ant` 未裝。已請 Tony 把 key 放 `.env`（gitignored，用 python-dotenv 讀）。
+- 有 key → `AnthropicClient` 跑活 agents；無 key → `StubClient`（用 Claude Code 今晚自產的真實 research+腳本）餵入真實 TTS pipeline，補 key 即轉活。LLM 藏在 `LLMClient` 介面後。
+
+### TTS 關鍵發現（ASR 客觀檢測，2026-07-02）
+- **ASR/CER 檢測已推翻主觀判斷**：先前覺得「0.5b 不錯」的 `episode_0.5b.wav` 其實 len=0.22（默默吞掉 ~78% 稿子）。人耳被清楚片段騙過，CER+長度比不會。
+- 病灶 = **VoxCPM 隨機吞句/亂生**，不是單純「糊」。ts10 亂掉(CER1.0)、ts30 咬字準但吞句、normalize=False 災難(CER4.0)。
+- **解法（= pipeline 的 audio_qc 自癒迴圈）**：①一句一段合成；②每段 ASR 回轉算 CER+長度比，不合格換 seed/加 timesteps 重生直到過關；③timesteps=30、normalize=True、參考音裁 ~15–20s。
+- VoxCPM 官方參數：`inference_timesteps`(4–30,越高越清晰)、`cfg_value`(1.0–3.0,預設2.0)、`normalize`(數字必開)、prompt 模式(prompt_wav+prompt_text)=Hi-Fi、reference 模式單用;**兩者不可混**（我先前混用=糊）。參考音 5–30s 越乾淨越好。長文必分段拼接。
+- ASR 檢測工具已實作：`autopodcast.audio.asr.transcribe`（faster-whisper, CPU int8, 免token）+ `autopodcast.text.similarity.cer/length_ratio`（TDD 綠）。
+
+### 今晚假設（Tony 早上可改）
+- 單人獨白、單一節目 `tech-invest`；demo 集數 ~3–5 分鐘（配合 TTS 速度）。
+- overnight `--auto-approve` 跳過人工閘（架構保留）。模型預設 `claude-opus-4-8`（network.yaml 可調）。
+
 ## 目前狀態
 
 - 階段：**設計定調中**，研究完成，尚未寫程式碼。

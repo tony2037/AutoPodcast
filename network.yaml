@@ -1,0 +1,52 @@
+# Network 層共用設定（所有節目共用；per-show 設定在 shows/<id>/show.yaml）
+editorial:
+  # 禁語表：AI 生成內容常見的空話/填充語，script agent 需避免、post-filter 會偵測密度
+  banned_phrases:
+    - "讓我們深入探討"
+    - "值得注意的是"
+    - "在當今這個"
+    - "總而言之"
+    - "毫無疑問"
+    - "眾所周知"
+    - "說到這裡"
+    - "簡單來說"
+  style_rules: >
+    簡潔、犀利、資訊密度高、不說廢話。口語但精準。
+    投資相關內容必附來源或明確標示為個人看法；每集含「非投資建議」免責。
+
+quality_gate:
+  max_filler_density: 0.03      # 禁語出現次數 / 總句數 上限
+  require_disclaimer: true      # 逐字稿須含免責聲明
+  min_segments: 3               # 至少要有幾個 segment
+  max_cer: 0.30                 # audio_qc：每句 ASR 回轉字錯率上限
+  len_ratio_range: [0.7, 1.4]   # audio_qc：長度比可接受範圍
+
+tts:
+  model_id: "openbmb/VoxCPM-0.5B"   # Phase A 實測選定（可改 VoxCPM2）
+  inference_timesteps: 30
+  cfg_value: 2.0
+  normalize: true
+  asr_model: "large-v3"             # audio_qc 驗證用；可換 medium 加速
+  max_attempts: 4
+
+audio:
+  crossfade_s: 0.15
+  peak_db: -1.0
+  # 完整響度鏈（-16 LUFS）留待 SPIKE 02；MVP 先 peak-normalize
+  encode:
+    format: "mp3"
+    bitrate_kbps: 96
+    mode: "cbr"
+    channels: 1
+    sample_rate: 44100
+
+llm:
+  # NVIDIA 內部 Anthropic 相容端點（LiteLLM gateway）。模型 ID 帶前綴。
+  # 端點限制：不支援 output_config/messages.parse → 用 prompt-JSON + 手動驗證。
+  #          不支援 server-side web_search（Bedrock 後端）→ research 用 ddgs。
+  default_model: "us/aws/anthropic/eccn-claude-opus-4-8"
+  research_model: "us/aws/anthropic/eccn-claude-opus-4-8"
+  script_model: "us/aws/anthropic/eccn-claude-opus-4-8"
+  metadata_model: "us/aws/anthropic/claude-haiku-4-5-v1"   # 機械性步驟省成本
+
+ai_disclosure: "本節目由 AI 以主持人本人授權之克隆聲音生成。"

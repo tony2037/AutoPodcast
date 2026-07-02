@@ -17,6 +17,50 @@ def _split_keep(text: str, delims: str) -> list[str]:
     return out
 
 
+def chunk_sentences(text: str, max_chars: int = 60, min_chars: int = 4) -> list[str]:
+    """一句一段（VoxCPM 穩定性關鍵：多句塞一段會隨機吞句）。
+    - 依句末標點切；每句補句末標點。
+    - 過長的句子（> max_chars）再依從句逗號切，仍過長則硬切。
+    - 過短的碎句（< min_chars）併入前一段，避免對 TTS 丟極短輸入。
+    """
+    text = " ".join(text.split())
+    if not text:
+        return []
+
+    sentences = _split_keep(text, _ENDERS)
+    out: list[str] = []
+    for s in sentences:
+        if len(s) <= max_chars:
+            out.append(s)
+            continue
+        # 過長句子：依從句切，仍過長則硬切
+        for c in _split_keep(s, _CLAUSE):
+            if len(c) <= max_chars:
+                out.append(c)
+            else:
+                for i in range(0, len(c), max_chars):
+                    out.append(c[i:i + max_chars])
+
+    # 補句末標點
+    fixed = []
+    for c in out:
+        c = c.strip()
+        if not c:
+            continue
+        if c[-1] not in _ENDERS and c[-1] not in _CLAUSE:
+            c += "。"
+        fixed.append(c)
+
+    # 過短碎句併入前一段
+    merged: list[str] = []
+    for c in fixed:
+        if merged and len(c.rstrip(_ENDERS + _CLAUSE)) < min_chars:
+            merged[-1] = merged[-1] + c
+        else:
+            merged.append(c)
+    return merged
+
+
 def chunk_text(text: str, max_chars: int = 180, min_chars: int = 12) -> list[str]:
     text = " ".join(text.split())
     if not text:

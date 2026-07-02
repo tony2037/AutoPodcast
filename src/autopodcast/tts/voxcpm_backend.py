@@ -25,9 +25,16 @@ class VoxCPMBackend(TTSBackend):
 
     def __init__(self, model_id: str = "openbmb/VoxCPM2",
                  load_denoiser: bool = False,
-                 normalize: bool = True):
+                 normalize: bool = True,
+                 default_timesteps: int = 30,
+                 default_cfg: float = 2.0,
+                 retry_badcase: bool = False):
         from voxcpm import VoxCPM
         self.normalize = normalize
+        self.default_timesteps = default_timesteps
+        self.default_cfg = default_cfg
+        # 內建 badcase 重試又慢又會在短句上打轉；由我們的 ASR 驗證迴圈當真閘，預設關閉
+        self.retry_badcase = retry_badcase
         try:
             self.model = VoxCPM.from_pretrained(
                 model_id, load_denoiser=load_denoiser, optimize=True)
@@ -43,7 +50,10 @@ class VoxCPMBackend(TTSBackend):
             text=req.text,
             prompt_wav_path=req.ref_wav_path,
             prompt_text=req.ref_text,
+            inference_timesteps=req.timesteps or self.default_timesteps,
+            cfg_value=req.cfg or self.default_cfg,
             normalize=self.normalize,
+            retry_badcase=self.retry_badcase,
         )
         audio = np.asarray(wav, dtype=np.float32).reshape(-1)
         return TTSResult(audio=audio, sample_rate=self.SAMPLE_RATE)

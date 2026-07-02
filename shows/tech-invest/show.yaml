@@ -1,0 +1,33 @@
+show_id: tech-invest
+title: "科技與錢"
+author: "Tony Liu"
+owner:
+  name: "Tony Liu"
+  email: "tony@example.com"
+category: "Technology"
+language: "zh-TW"
+explicit: false
+itunes_type: episodic
+
+cadence:
+  schedule: "0 22 * * *"       # 每晚 22:00（orchestrator 判斷是否到期；MVP 手動觸發）
+  timezone: "Asia/Taipei"
+
+target_duration_min: 4          # demo 集數做短，配合本機 TTS 速度
+
+hosts:
+  - id: tony
+    name: "Tony"
+    role: host
+    voice_ref: "voice/ref/ref.wav"     # 相對 repo 根
+
+# outline agent 依此結構模板產骨架（對應 theme.md）
+episode_structure:
+  - { type: cold_open,  label: "冷開場 hook" }
+  - { type: chit_chat,  label: "開場閒聊" }
+  - { type: main,       label: "主題講解" }
+  - { type: investment, label: "投資角度" }
+  - { type: opinion,    label: "個人看法" }
+  - { type: qa,         label: "QA 環節" }
+  - { type: ad_slot,    label: "廣告位（MVP=自我推廣 CTA）" }
+  - { type: outro,      label: "收尾" }
