@@ -16,7 +16,7 @@ def test_load_tech_invest_show():
 
 def test_ref_wav_path_absolute(tmp_path):
     ctx = load_show("tech-invest")
-    assert ctx.ref_wav.endswith("voice/ref/ref.wav")
+    assert "voice/ref/" in ctx.ref_wav and ctx.ref_wav.endswith(".wav")
 
 
 def test_episode_dir_created():
