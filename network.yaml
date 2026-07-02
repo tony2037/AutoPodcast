@@ -28,11 +28,11 @@ tts:
   inference_timesteps: 30
   cfg_value: 2.0
   normalize: false          # 我們自己用 wetext 展開數字，模型不再重複 TN（避免 retry_badcase 誤判）
-  verify: true                     # 逐句 ASR 驗證(CER+長度比)不合格換 seed/加 timesteps 重生，抓內容糊
-  retry_badcase: false              # verify 模式由 ASR 當品質閘，生成不重試以求快
+  verify: false                     # 逐句 ASR 驗證(CER+長度比)不合格換 seed/加 timesteps 重生，抓內容糊
+  retry_badcase: true              # verify 模式由 ASR 當品質閘，生成不重試以求快
   asr_verify_model: "medium"        # verify=true 時逐句驗證用
   asr_model: "large-v3"             # 最終整段 audio_qc 用（求準）
-  max_attempts: 3
+  max_attempts: 2
 
 audio:
   # 段間停頓（更像真人換氣）：句內短、段落邊界長

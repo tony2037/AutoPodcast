@@ -74,3 +74,18 @@ Tony 授權整晚無限 token 自主完成：one-liner → 各 agent 執行 → 
 - 完整實作內容層 + orchestrator + 一行指令，全部單元測試綠。
 - 深入除錯 TTS：解掉 av/torchaudio 崩潰（隔離 ASR 子進程）、retry_badcase 假性打轉（wetext 自展開數字+繁體）、掉字（純長度守門重生）、咬字（移除英文硬拆字母）。
 - 詳細技術記錄見上方各 Phase 與 `spikes/spike01/FINDINGS.md`。
+
+## Phase C — 依 Tony 回饋的自然度改善（早上第二輪）
+
+Tony 聽了覺得「蠻像我的」👍，回饋:拼接痕跡明顯、講太快太平、要幽默、中英仍模糊。改動:
+- **段間停頓**（`audio/assemble`）:句內 0.25–0.5s、段落邊界 0.6–1.0s 隨機停頓 + 邊緣 fade，取代 crossfade → 更像換氣、消拼接痕跡。
+- **語速放慢**:ffmpeg `atempo=0.92`（不變音高）。
+- **幽默**:改 `soul.md`（每段埋笑點）+ script prompt 要求抑揚。
+- **時間軸逐字稿** `transcript_timed.json`（每句 start/end）。
+- 成效:整段 CER **0.487 → 0.389**；腳本明顯幽默。
+
+**數據洞察（中英分離 #5 不需要）**:成品裡 NVIDIA/GPU/HBM/SRAM 都被 large-v3 正確聽出 → 英文已清楚（「中英模糊」是舊 60s 參考音版）。殘留 = 偶爾中文糊段。
+- 正解 = `verify=true`（ASR 逐句抓糊、重生），實測有效（41 段僅 3 糊），但常駐 whisper worker 跑滿一集會累積記憶體被系統中止。→ 預設維持 `verify=false`（快穩、CER~0.39）；`verify=true` 當可選高品質模式（上雲端/GPU 就無此記憶體問題）。
+
+### 最終定案設定
+0.5B + 16s 乾淨參考音 + ts30 + normalize=false(wetext+opencc 展開繁體數字) + medium chunk + 段間停頓 + atempo 0.92 + verify=false。一行:`./autopod --auto-approve`。

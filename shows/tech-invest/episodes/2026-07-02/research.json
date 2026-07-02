@@ -1,42 +1,42 @@
 {
-  "topic_title": "NVIDIA 花 200 億美元買 Groq，AI 記憶體從 HBM 獨大變成「HBM＋SRAM」雙軌",
-  "hook": "NVIDIA 財報一季 816 億美元、年增 85%，但真正有意思的不是這數字——是它花 200 億美元買了一家做 SRAM 推理晶片的公司，等於自己承認：訓練跟推理，該用不一樣的記憶體。",
-  "summary": "2025 年底 AI 運算架構出現分水嶺：NVIDIA 於 12 月 24 日斥資約 200 億美元取得 Groq 技術授權並整合團隊，確立「訓練用 HBM、推理用 SRAM」的雙軌路線。在 HBM3E 報價高、DDR5 受擠壓暴漲的背景下，低延遲的 SRAM 成為 2026 年 AI 推理的關鍵規格，牽動整條台廠先進封裝與記憶體供應鏈。",
+  "topic_title": "四大雲端巨頭今年砸 7,250 億美元蓋資料中心，這波 AI 資本支出正在改寫誰賺錢",
+  "hook": "四家公司今年花在蓋資料中心的錢，比阿波羅登月計畫還貴——而且他們是借錢去花的。",
+  "summary": "Amazon、Microsoft、Google、Meta 四大 CSP 今年資本支出估達 7,250 億美元，年增近 80%。這筆天量開支一路灌進 NVIDIA、HBM 記憶體與供應鏈，讓 NVIDIA 單季營收衝上 816 億美元；但同時也讓現金滿溢的科技巨頭開始舉債，把整個 AI 板塊暴露在利率風險下。錢從哪來、流到誰口袋、風險在哪，是這集要拆的三件事。",
   "points": [
     {
-      "claim": "NVIDIA 業績仍在噴，資本支出不是泡沫的唯一解讀",
-      "detail": "NVIDIA 2026 財年 Q1（截至 2026/4/26）營收創紀錄 816 億美元，季增 20%、年增 85%；前一季 Q4 為 681 億美元，季增 20%、年增 73%。動能沒斷，但市場開始擔心下游資本支出的天花板。",
+      "claim": "四大 CSP 今年資本支出估 7,250 億美元，年增近 80%",
+      "detail": "亞馬遜、微軟、谷歌、Meta 今年合計資本支出預估 7,250 億美元，較去年紀錄激增將近 80%；記憶體晶片等零件成本上漲加上擴建資料中心是主因。若把範圍拉大到整體科技資本支出，華爾街預期今年逼近 9,200 億美元。",
+      "source_url": "https://www.ctee.com.tw/news/20260430702383-430701"
+    },
+    {
+      "claim": "這筆錢直接灌進 NVIDIA，Q1 營收 816 億美元創紀錄",
+      "detail": "NVIDIA 2027 財年 Q1（截至 2026/4/26）營收 81.6 億…816.15 億美元，季增 20%、年增 85%。資料中心是成長主力。公司同時宣布 800 億美元庫藏股，並把季度股息調高至 0.25 美元。",
       "source_url": "https://investor.nvidia.com/financial-info/financial-reports/default.aspx"
     },
     {
-      "claim": "NVIDIA 200 億美元押注 SRAM，等於幫推理市場定調",
-      "detail": "2025/12/24 NVIDIA 斥資約 200 億美元取得 Groq 技術授權並整合核心團隊，正式確立「訓練/推理分流」的雙軌技術路徑。SRAM 以低延遲存取成為 2026 年 AI 推理優化的核心規格。",
-      "source_url": "https://www.sinotrade.com.tw/richclub/industry/2026-AI-記憶體新戰局-SRAM-異軍突起與-HBM-雙雄並立-台廠供應鏈解析-產業熱話-6951f732cfa1251682968c6c"
+      "claim": "資料中心資本支出已連續八季雙位數成長",
+      "detail": "Dell'Oro Group 報告顯示，2025 年 Q3 全球資料中心資本支出年增 59%，是連續第八季兩位數增長，代表這不是一次性拉貨，而是長期投資週期。",
+      "source_url": "https://www.edgen.tech/zh-tw/news/post/big-techs-ai-push-fuels-59-rise-in-data-center-capex"
     },
     {
-      "claim": "HBM 這邊沒有降溫，Micron、Hynix 拼量產搶老大",
-      "detail": "Micron 與 Hynix 計畫於 2025 年底啟動 HBM 大規模量產，Micron 目標搶下 HBM 全球第一、資本開支遠超市場共識，預計 2025 年底產能至少超過三星。HBM 封裝技術難度高，Yamaha、Towa 等封裝設備商受惠，封裝材料一度供應短缺。",
-      "source_url": "https://hao.cnyes.com/post/175169"
+      "claim": "HBM 記憶體是這波供應鏈的隱形贏家，SK Hynix 市值超越三星",
+      "detail": "三星與 SK Hynix 合計掌握約 70% DRAM、80% HBM 市場份額；HBM 需求推動下 SK Hynix 市值一度超越三星成南韓最有價值公司。UBS 甚至預期產能轉向 HBM 會讓傳統 DRAM 供給持續緊縮、價格走高。",
+      "source_url": "https://www.threads.com/@sung.kim.mw/post/DaBCH1xlNjf/micron-samsung-and-sk-hynix-are-making-real-money-but-this-is-worrisome/"
     },
     {
-      "claim": "台廠先進封裝直接吃到 AI 資本支出",
-      "detail": "CoWoS 相關設備占半導體設備營收約 80%～90%；弘塑為 CoWoS／SoIC 先進封裝濕製程設備關鍵供應商，設備營收占比已升至約 65%，直接受台積電擴產與 HBM 供應鏈升級帶動。",
-      "source_url": "https://statementdog.com/tags/1467"
-    },
-    {
-      "claim": "雲端巨頭資本支出續衝，但開始講究「精準佈局」",
-      "detail": "亞馬遜規劃 2026 年資本支出高達約 2000 億美元，主要投向 AWS 資料中心與 AI；同時亞馬遜與微軟被傳放緩部分資料中心擴張，AWS 仍宣布在喬治亞州投資至少 110 億美元建新資料中心，顯示是電力與選點考量下的節奏調整而非退縮。",
-      "source_url": "https://fingerdaily.com/60002/"
+      "claim": "真正的風險不是 AI 泡沫，而是利率",
+      "detail": "過去現金滿溢的科技巨頭為了衝資本支出開始大舉舉債，讓科技股前所未有地暴露在利率風險下。一旦融資成本上升或算力需求放緩，這種靠借錢撐起的資本開支週期會最先反轉。",
+      "source_url": "https://cmnews.com.tw/article/cmoneyairesearcher-6973a9df-6cb0-11f1-b1b5-23d35bfb4fd6"
     }
   ],
   "sources": [
+    "https://www.ctee.com.tw/news/20260430702383-430701",
     "https://investor.nvidia.com/financial-info/financial-reports/default.aspx",
-    "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
-    "https://www.sinotrade.com.tw/richclub/industry/2026-AI-記憶體新戰局-SRAM-異軍突起與-HBM-雙雄並立-台廠供應鏈解析-產業熱話-6951f732cfa1251682968c6c",
-    "https://hao.cnyes.com/post/175169",
-    "https://statementdog.com/tags/1467",
-    "https://fingerdaily.com/60002/",
-    "https://vocus.cc/article/680898e6fd897800012c7a62",
-    "https://school.gugu.fund/blog/concept-stocks/4434680626"
+    "https://www.blocktempo.com/nvidia-q1-fy2027-earnings-revenue-81b-dividend-hike/",
+    "https://www.edgen.tech/zh-tw/news/post/big-techs-ai-push-fuels-59-rise-in-data-center-capex",
+    "https://technews.tw/2026/02/09/big-techs-ai-push-is-costing-a-lot-more-than-the-moon-landing/",
+    "https://cmnews.com.tw/article/cmoneyairesearcher-6973a9df-6cb0-11f1-b1b5-23d35bfb4fd6",
+    "https://www.threads.com/@sung.kim.mw/post/DaBCH1xlNjf/micron-samsung-and-sk-hynix-are-making-real-money-but-this-is-worrisome/",
+    "https://www.moomoo.com/news/post/62593980/ubs-group-forecasts-micron-s-traditional-memory-ddr-gross-margin"
   ]
 }
