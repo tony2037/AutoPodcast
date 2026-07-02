@@ -31,12 +31,11 @@ def test_synthesize_transcript_produces_audio_and_units():
         n_chars = max(1, int(len(audio) / sr / 0.1))
         return "字" * n_chars
 
-    audio, sr, units, results = synthesize_transcript(
+    clips, units, results = synthesize_transcript(
         ctx, FakeBackend(), segs, asr, log=lambda m: None,
     )
-    assert isinstance(audio, np.ndarray) and audio.ndim == 1
-    assert sr == 16000
-    assert len(units) >= 2                      # 至少切成幾段
+    assert len(clips) == len(units) >= 2         # clips 對齊 units
+    assert all(c[1] == 16000 for c in clips)     # sr
     assert all(u[2] > 0 for u in units)          # 每段有時長
     roles = {u[0] for u in units}
     assert roles == {"cold_open", "main"}
@@ -46,9 +45,8 @@ def test_synthesize_transcript_no_verify_mode():
     """transcribe_fn=None：每句只生一次，不在迴圈內 ASR。"""
     ctx = load_show("tech-invest")
     segs = [Segment(id=1, role="main", text="NVIDIA 的 GPU 需求很強，這很關鍵。")]
-    audio, sr, units, results = synthesize_transcript(
+    clips, units, results = synthesize_transcript(
         ctx, FakeBackend(), segs, None, log=lambda m: None,
     )
-    assert audio.ndim == 1 and sr == 16000
-    assert len(units) >= 1
-    assert all(r.accepted for r in results)     # 無驗證模式一律標 accepted
+    assert len(clips) == len(units) >= 1
+    assert all(r.accepted for r in results)     # 純長度守門模式:FakeBackend 0.1s/字→cps10 通過

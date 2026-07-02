@@ -6,19 +6,19 @@ from pathlib import Path
 
 
 def to_mp3(wav_path: str | Path, mp3_path: str | Path, *,
-           bitrate_kbps: int = 96, channels: int = 1, sample_rate: int = 44100) -> Path:
-    """把 wav 轉成 CBR mono mp3。回傳 mp3 路徑。需要系統 ffmpeg。"""
+           bitrate_kbps: int = 96, channels: int = 1, sample_rate: int = 44100,
+           tempo: float = 1.0) -> Path:
+    """把 wav 轉成 CBR mono mp3。tempo<1 放慢語速(atempo,不變音高)。需要系統 ffmpeg。"""
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
         raise RuntimeError("找不到 ffmpeg，請先安裝（brew install ffmpeg）")
     mp3_path = Path(mp3_path)
-    cmd = [
-        ffmpeg, "-y", "-loglevel", "error",
-        "-i", str(wav_path),
-        "-ac", str(channels),
-        "-ar", str(sample_rate),
-        "-codec:a", "libmp3lame",
-        "-b:a", f"{bitrate_kbps}k",   # 固定位元率(CBR)
+    cmd = [ffmpeg, "-y", "-loglevel", "error", "-i", str(wav_path)]
+    if abs(tempo - 1.0) > 1e-3:
+        cmd += ["-filter:a", f"atempo={tempo}"]   # atempo 支援 0.5–2.0
+    cmd += [
+        "-ac", str(channels), "-ar", str(sample_rate),
+        "-codec:a", "libmp3lame", "-b:a", f"{bitrate_kbps}k",
         str(mp3_path),
     ]
     subprocess.run(cmd, check=True)

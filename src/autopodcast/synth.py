@@ -1,5 +1,5 @@
-"""把逐字稿 segments 合成為音檔：逐段→正規化→中等長度 chunk→逐句 ASR 自癒→拼接。
-回傳 (audio, sr, spoken_units, chunk_results)，spoken_units 供字幕/章節時間軸使用。"""
+"""把逐字稿 segments 逐句合成：逐段→正規化→中等長度 chunk→逐句合成/驗證。
+回傳 (clips, units, results)：clips=[(audio,sr)] 對齊 units=[(role,text,dur)]；由呼叫端負責組裝(停頓)。"""
 from __future__ import annotations
 from typing import Callable
 
@@ -10,7 +10,6 @@ from autopodcast.models import Segment
 from autopodcast.text.normalize import normalize_codeswitch
 from autopodcast.text.chunk import chunk_text
 from autopodcast.audio.verified import synthesize_verified, synthesize_length_checked, VerifiedChunk
-from autopodcast.audio.stitch import stitch, peak_normalize
 from autopodcast.tts.base import TTSBackend, TTSRequest
 
 
@@ -26,17 +25,14 @@ def synthesize_transcript(
     transcribe_fn: Callable[[np.ndarray, int], str] | None = None,
     *,
     log: Callable[[str], None] = print,
-) -> tuple[np.ndarray, int, list[tuple[str, str, float]], list[VerifiedChunk]]:
+) -> tuple[list[tuple[np.ndarray, int]], list[tuple[str, str, float]], list[VerifiedChunk]]:
     """transcribe_fn 給定 → 逐句 ASR 自癒（同進程需注意 libav 衝突）；
-    為 None → 每句只生一次（靠 backend 的 retry_badcase 當品質守門），不在迴圈內 ASR。"""
+    為 None → 純長度守門重生，不在迴圈內 ASR。回傳未組裝的 clips + units + results。"""
     tts_cfg = ctx.network.get("tts", {})
     qg = ctx.network.get("quality_gate", {})
-    audio_cfg = ctx.network.get("audio", {})
     lo, hi = qg.get("len_ratio_range", [0.7, 1.4])
     max_cer = qg.get("max_cer", 0.30)
     max_attempts = tts_cfg.get("max_attempts", 4)
-    crossfade = audio_cfg.get("crossfade_s", 0.15)
-    peak_db = audio_cfg.get("peak_db", -1.0)
     pron = ctx.pronunciations
     ref_wav = ctx.ref_wav
     ref_text = _ref_text(ctx)
@@ -71,6 +67,4 @@ def synthesize_transcript(
                 extra = f"cps={vc.len_ratio:.1f} try={vc.attempts} "
             log(f"    {mark} [{seg.role}] {extra}({dur:.1f}s) :: {chunk[:24]}")
 
-    audio, sr = stitch(clips, crossfade_s=crossfade)
-    audio = peak_normalize(audio, peak_db=peak_db)
-    return audio, sr, units, results
+    return clips, units, results

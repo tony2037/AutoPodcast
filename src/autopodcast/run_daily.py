@@ -22,9 +22,11 @@ from autopodcast.quality_gate import check_quality
 from autopodcast.synth import synthesize_transcript
 from autopodcast.audio.asr import transcribe_isolated
 from autopodcast.audio.encode import to_mp3, duration_seconds
+from autopodcast.audio.assemble import assemble
+from autopodcast.audio.stitch import peak_normalize
 from autopodcast.text.similarity import cer as _cer, length_ratio as _len_ratio
 from autopodcast.text.normalize import normalize_codeswitch
-from autopodcast.transcript import layout_units, build_srt, build_vtt, build_chapters
+from autopodcast.transcript import build_srt, build_vtt, build_chapters, SpokenUnit
 from autopodcast.tts.voxcpm_backend import VoxCPMBackend
 
 SEED_QUERIES = [
@@ -147,26 +149,35 @@ def main() -> int:
         log(f"   啟動 ASR 驗證 worker（{verify_model}）…")
         worker = AsrWorker(model_size=verify_model)
         try:
-            audio, sr, units, results = synthesize_transcript(
+            clips, units, results = synthesize_transcript(
                 ctx, backend, transcript.segments, worker.transcribe, log=log)
         finally:
             worker.close()
     else:
         log("   快路徑：retry_badcase 限長 + 不迴圈內 ASR（最終整段 QC）")
-        audio, sr, units, results = synthesize_transcript(
+        clips, units, results = synthesize_transcript(
             ctx, backend, transcript.segments, None, log=log)
 
-    # 8) 存 wav + 編 mp3
+    # 8) 組裝（段間停頓,更像真人）→ peak → wav → mp3（atempo 放慢）
+    acfg = ctx.network.get("audio", {})
+    audio, sr, unit_times = assemble(
+        clips, [u[0] for u in units],
+        within_pause=tuple(acfg.get("pause_within", [0.25, 0.5])),
+        boundary_pause=tuple(acfg.get("pause_boundary", [0.6, 1.0])),
+        edge_fade_ms=acfg.get("edge_fade_ms", 8), seed=42,
+    )
+    audio = peak_normalize(audio, peak_db=acfg.get("peak_db", -1.0))
     wav_path = ep_dir / "episode.wav"
     sf.write(str(wav_path), audio, sr)
-    enc = ctx.network.get("audio", {}).get("encode", {})
+    enc = acfg.get("encode", {})
+    tempo = acfg.get("tempo", 1.0)
     mp3_path = ep_dir / "episode.mp3"
     to_mp3(wav_path, mp3_path,
            bitrate_kbps=enc.get("bitrate_kbps", 96),
            channels=enc.get("channels", 1),
-           sample_rate=enc.get("sample_rate", 44100))
+           sample_rate=enc.get("sample_rate", 44100), tempo=tempo)
     dur = duration_seconds(mp3_path)
-    log(f"⑧ 音檔：{mp3_path.name}  長度 {dur:.1f}s")
+    log(f"⑧ 音檔：{mp3_path.name}  長度 {dur:.1f}s（含段間停頓、語速 x{tempo}）")
 
     # 9) audio_qc：逐句驗證統計 + 整段 ASR 回轉（隔離子進程）
     log("⑨ audio_qc：ASR 回轉比對（隔離子進程）…")
@@ -198,14 +209,21 @@ def main() -> int:
     (ep_dir / "shownotes.html").write_text(metadata.shownotes_html)
     log(f"   標題：{metadata.title}")
 
-    # 11) 字幕 + 章節
+    # 11) 字幕 + 章節 + 時間軸逐字稿（時間依 atempo 縮放，對齊最終 mp3）
     role_labels = {s["type"]: s.get("label", s["type"])
                    for s in ctx.show.get("episode_structure", [])}
-    su = layout_units(units, crossfade_s=ctx.network.get("audio", {}).get("crossfade_s", 0.15))
+    scale = 1.0 / tempo if tempo else 1.0
+    su = [SpokenUnit(role=role, text=text, start=round(st * scale, 3), end=round(en * scale, 3))
+          for (role, text, _dur), (st, en) in zip(units, unit_times)]
     (ep_dir / "captions.srt").write_text(build_srt(su))
     (ep_dir / "captions.vtt").write_text(build_vtt(su))
     _write_json(ep_dir / "chapters.json", build_chapters(su, role_labels))
-    log("⑪ 字幕 captions.srt/.vtt + chapters.json")
+    # 時間軸逐字稿：每句帶 start/end（跟字幕同粒度）
+    _write_json(ep_dir / "transcript_timed.json",
+                {"episode_id": ep_id, "title": transcript.title_working,
+                 "units": [{"role": u.role, "text": u.text,
+                            "start": u.start, "end": u.end} for u in su]})
+    log("⑪ 字幕 captions.srt/.vtt + chapters.json + transcript_timed.json")
 
     log("════ 完成 ════")
     log(f"產出目錄：{ep_dir}")

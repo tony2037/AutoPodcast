@@ -35,8 +35,12 @@ tts:
   max_attempts: 2
 
 audio:
-  crossfade_s: 0.15
+  # 段間停頓（更像真人換氣）：句內短、段落邊界長
+  pause_within: [0.25, 0.5]
+  pause_boundary: [0.6, 1.0]
+  edge_fade_ms: 8
   peak_db: -1.0
+  tempo: 0.92                 # 整體語速倍率（<1 放慢，不變音高；解決「講太快」）
   # 完整響度鏈（-16 LUFS）留待 SPIKE 02；MVP 先 peak-normalize
   encode:
     format: "mp3"
