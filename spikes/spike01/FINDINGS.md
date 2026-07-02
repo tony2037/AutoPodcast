@@ -38,4 +38,9 @@
 - [ ] C. Fish Audio 雲端（中文最佳、$0.12/集、快；非本地/隱私）
 - [ ] D. 繼續調 VoxCPM（chunk 策略 / cfg / timesteps）
 
+## Ultimate Cloning 試驗（VoxCPM2 + reference_wav_path + prompt + normalize）
+- 一句話（~7s 內容）→ 生成 **40.8s** 音檔，RTF **5.2**（合成 211.8s）。
+- **過度生成/重複/幻覺**：三模式（ref_audio tokens + prompt + normalize=True）同開疑似不穩。待試：關 normalize、或只用 reference_wav_path 不疊 prompt、或調 cfg/timesteps。
+- 但 RTF 5.2 << 先前 prompt-only 2B 的 RTF 35 → **2B 在此模式下可能快得多**（12 分鐘一集 ~60 分鐘），值得再驗。速度差 7× 的原因未明（cold warmup? chunk 長度? 模式差異?）。
+
 > 架構備註：因 TTS 藏在 `TTSBackend` 介面後，以上任一路線只需「新增一個 backend 檔」，pipeline 不動。
