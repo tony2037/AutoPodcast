@@ -40,3 +40,15 @@ def test_synthesize_transcript_produces_audio_and_units():
     assert all(u[2] > 0 for u in units)          # 每段有時長
     roles = {u[0] for u in units}
     assert roles == {"cold_open", "main"}
+
+
+def test_synthesize_transcript_no_verify_mode():
+    """transcribe_fn=None：每句只生一次，不在迴圈內 ASR。"""
+    ctx = load_show("tech-invest")
+    segs = [Segment(id=1, role="main", text="NVIDIA 的 GPU 需求很強，這很關鍵。")]
+    audio, sr, units, results = synthesize_transcript(
+        ctx, FakeBackend(), segs, None, log=lambda m: None,
+    )
+    assert audio.ndim == 1 and sr == 16000
+    assert len(units) >= 1
+    assert all(r.accepted for r in results)     # 無驗證模式一律標 accepted

@@ -11,8 +11,14 @@ __pycache__/
 # uv
 uv.lock
 
+.DS_Store
+
 # spike 輸出音檔（大檔，不進 git）
 spikes/**/out/
+
+# episode 大音檔不進 git（保留 json/字幕/log 供 review）
+shows/**/episodes/**/*.wav
+shows/**/episodes/**/*.mp3
 
 # 大型參考音備份（保留 16k 的 ref.wav，備份不進 git）
 voice/ref/ref_source*.wav

@@ -12,7 +12,16 @@ Tony 授權整晚無限 token 自主完成：one-liner → 各 agent 執行 → 
 **策略**：一句一段合成 → 每段 ASR 回轉算 CER + 長度比 → 不合格換 seed / 加 timesteps 重生，直到過關。這同時就是 pipeline 的 `audio_qc` 自癒迴圈。
 
 ### 進度
-- [進行中] 建 `chunk_sentences`（一句一段）
-- [ ] 擴充 `TTSRequest`（timesteps/cfg）+ `VoxCPMBackend` 傳參
-- [ ] `synthesize_verified`（ASR 驗證 + 重生）
-- [ ] 在多句測試稿上逼出 CER < 0.15、len ≈ 1.0 的組合並鎖定
+- ✅ chunk 改中等長度(≤45字)避開「太短過度生成/太長吞句」;關 VoxCPM 內建 retry_badcase
+- ✅ `TTSRequest` 加 timesteps/cfg；`synthesize_verified`(ASR 驗證+換seed/加timesteps重生, TDD 綠)
+- ✅ ASR 品質閘有效:正確擋下 0.5B 糊掉的段(段0 CER 0.88)
+- ⚠️ 2B 在本機太慢(warmup+gen 卡很久),不適合整集 → 回 0.5B
+- [進行中] probe 診斷 0.5B「什麼 token 會糊」(純中文/英文詞/拆字母/數字)→ 據此修正正規化
+
+## Phase B — 完整 pipeline（內容層已跑通！）
+
+### 里程碑
+- ✅ **LLM 憑證 = NVIDIA Anthropic 相容端點**(`us/aws/anthropic/eccn-claude-opus-4-8` 等)。端點限制:不支援 messages.parse → 用 prompt-JSON;無 server web_search → 用 ddgs。
+- ✅ **live agent 鏈 dry-run 跑通**:research 上網抓 4441 字真素材,選出當期洞見主題「HBM 從救世主變風險」→ factcheck(標 5 notes)→ outline(8段)→ script(8段, 人設到位、謹慎標註未證實數字)→ quality_gate ✅ → auto-approve。artifacts 在 shows/tech-invest/episodes/2026-07-02/。
+- ✅ 全 pipeline 程式碼 + 單元測試(config/llm/agents/quality_gate/synth/transcript/encode)。
+- [進行中] 鎖定 0.5B 咬字 → 跑完整 end-to-end 產出 episode.mp3。

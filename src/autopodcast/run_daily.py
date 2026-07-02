@@ -20,8 +20,10 @@ from autopodcast.agents import (
 from autopodcast.models import Transcript
 from autopodcast.quality_gate import check_quality
 from autopodcast.synth import synthesize_transcript
-from autopodcast.audio.asr import transcribe
+from autopodcast.audio.asr import transcribe_isolated
 from autopodcast.audio.encode import to_mp3, duration_seconds
+from autopodcast.text.similarity import cer as _cer, length_ratio as _len_ratio
+from autopodcast.text.normalize import normalize_codeswitch
 from autopodcast.transcript import layout_units, build_srt, build_vtt, build_chapters
 from autopodcast.tts.voxcpm_backend import VoxCPMBackend
 
@@ -134,14 +136,12 @@ def main() -> int:
         default_timesteps=tts_cfg.get("inference_timesteps", 30),
         default_cfg=tts_cfg.get("cfg_value", 2.0),
         normalize=tts_cfg.get("normalize", True),
+        retry_badcase=True,   # 內建長度守門，擋過度生成垃圾
     )
     asr_model = tts_cfg.get("asr_model", "large-v3")
-
-    def tfn(audio, sr):
-        return transcribe(audio, model_size=asr_model, sample_rate=sr)
-
+    # 不在 TTS 迴圈內 ASR（避開 torchaudio/PyAV libav 衝突）；QC 用隔離子進程
     audio, sr, units, results = synthesize_transcript(
-        ctx, backend, transcript.segments, tfn, log=log)
+        ctx, backend, transcript.segments, None, log=log)
 
     # 8) 存 wav + 編 mp3
     wav_path = ep_dir / "episode.wav"
@@ -155,16 +155,21 @@ def main() -> int:
     dur = duration_seconds(mp3_path)
     log(f"⑧ 音檔：{mp3_path.name}  長度 {dur:.1f}s")
 
-    # 9) audio_qc
-    accepted = sum(1 for r in results if r.accepted)
-    mean_cer = sum(r.cer for r in results) / len(results) if results else 0.0
-    qc = {"chunks": len(results), "accepted": accepted,
-          "mean_cer": round(mean_cer, 3),
-          "detail": [{"text": r.text, "cer": round(r.cer, 2),
-                      "len_ratio": round(r.len_ratio, 2), "attempts": r.attempts,
-                      "accepted": r.accepted, "asr": r.asr_text} for r in results]}
+    # 9) audio_qc：整段 ASR 回轉（隔離子進程）比對逐字稿
+    log("⑨ audio_qc：ASR 回轉比對（隔離子進程）…")
+    full_norm = normalize_codeswitch(
+        "".join(s.text for s in transcript.segments), ctx.pronunciations)
+    qc = {"chunks": len(results)}
+    try:
+        asr_text = transcribe_isolated(str(wav_path), model_size=asr_model)
+        qc["overall_cer"] = round(_cer(full_norm, asr_text), 3)
+        qc["overall_len_ratio"] = round(_len_ratio(full_norm, asr_text), 3)
+        qc["asr_text"] = asr_text
+        log(f"   整段 CER {qc['overall_cer']}  長度比 {qc['overall_len_ratio']}")
+    except Exception as e:  # ASR 失敗不影響節目產出
+        qc["error"] = str(e)
+        log(f"   ⚠️ audio_qc ASR 失敗（不影響節目）：{e}")
     _write_json(ep_dir / "audio_qc.json", qc)
-    log(f"⑨ audio_qc：接受 {accepted}/{len(results)}  平均 CER {mean_cer:.2f}")
 
     # 10) metadata
     log("⑩ metadata：標題/描述/shownotes…")

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# AutoPodcast one-liner 觸發器。
+# 用法：
+#   ./autopod --auto-approve            # 產一集（自動核准，無人值守）
+#   ./autopod --dry-run --auto-approve  # 只跑到逐字稿，不合成聲音
+#   ./autopod --show tech-invest --date 2026-07-03 --auto-approve
+# 建議在 ~/.zshrc 加：alias autopod='"/Users/tonyliu/workspace/AutoPodcast/autopod"'
+set -euo pipefail
+cd "$(dirname "$0")"
+exec uv run python -m autopodcast.run_daily "$@"

@@ -1,7 +1,38 @@
 """離線 ASR（faster-whisper）。用於 audio_qc：把合成音檔轉回文字，與逐字稿比對算 CER。
-免 API token，Apple Silicon 走 CPU int8。"""
+免 API token，Apple Silicon 走 CPU int8。
+
+注意：faster-whisper 用 PyAV，VoxCPM 用 torchaudio，兩者的 libav 在同進程會衝突崩潰。
+需與 TTS 同進程使用時，改用 transcribe_isolated()（跑子進程隔離）。"""
 from __future__ import annotations
+import json
+import subprocess
+import sys
+import tempfile
 from functools import lru_cache
+from pathlib import Path
+
+
+def transcribe_isolated(audio, sample_rate: int = 16000,
+                        model_size: str = "large-v3") -> str:
+    """在獨立子進程做 ASR（避開 torchaudio/PyAV libav 衝突）。audio 可為路徑或 ndarray。"""
+    if isinstance(audio, str):
+        wav_path = audio
+        tmp = None
+    else:
+        import soundfile as sf
+        tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
+        sf.write(tmp.name, audio, sample_rate)
+        wav_path = tmp.name
+    try:
+        out = subprocess.run(
+            [sys.executable, "-m", "autopodcast.audio.asr_cli", wav_path, model_size],
+            check=True, capture_output=True, text=True,
+        )
+        line = out.stdout.strip().splitlines()[-1]
+        return json.loads(line)["text"]
+    finally:
+        if tmp is not None:
+            Path(tmp.name).unlink(missing_ok=True)
 
 
 @lru_cache(maxsize=2)
