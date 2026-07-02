@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoPodcast · 系統設計藍圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0d12; --bg2:#0e131b; --panel:#121a25; --panel2:#16202d;
+  --ink:#dfe7f0; --ink-dim:#aeb9c8; --muted:#7d8a9c; --faint:#586377;
+  --line:rgba(150,170,200,.14); --line2:rgba(150,170,200,.28);
+  --grid:rgba(120,155,210,.045);
+  --llm:#a78bfa;      /* LLM agent  */
+  --det:#2fd6c5;      /* deterministic */
+  --human:#ffb457;    /* human gate */
+  --ext:#5fa2ff;      /* external platform */
+  --risk:#ff6f6f;     /* risk */
+  --gold:#f2c14e;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Noto Sans TC','Archivo',sans-serif; font-weight:400;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+    radial-gradient(1200px 700px at 78% -8%, rgba(95,162,255,.10), transparent 60%),
+    radial-gradient(1000px 620px at 5% 4%, rgba(167,139,250,.08), transparent 55%);
+  background-size:34px 34px,34px 34px,100% 100%,100% 100%;
+}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{display:grid;grid-template-columns:248px 1fr;max-width:1400px;margin:0 auto}
+
+/* ---------- side nav ---------- */
+nav{position:sticky;top:0;height:100vh;padding:34px 22px;border-right:1px solid var(--line);
+  overflow-y:auto;background:linear-gradient(180deg,rgba(10,13,18,.9),rgba(10,13,18,.6))}
+.brand{font-family:'Archivo',sans-serif;font-weight:900;font-size:19px;letter-spacing:-.5px;line-height:1.1}
+.brand b{color:var(--gold)}
+.brand-sub{font-size:10.5px;color:var(--muted);letter-spacing:2.5px;margin-top:6px}
+.nav-list{list-style:none;margin:34px 0 0;padding:0}
+.nav-list li{margin:2px 0}
+.nav-list a{display:flex;gap:11px;align-items:baseline;text-decoration:none;color:var(--ink-dim);
+  padding:8px 10px;border-radius:9px;font-size:13.5px;transition:.18s;border:1px solid transparent}
+.nav-list a .n{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--faint);min-width:20px}
+.nav-list a:hover{background:var(--panel);color:var(--ink)}
+.nav-list a.active{background:var(--panel2);color:#fff;border-color:var(--line2)}
+.nav-list a.active .n{color:var(--gold)}
+.nav-foot{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);letter-spacing:.4px}
+
+/* ---------- main ---------- */
+main{padding:0 clamp(24px,4vw,64px)}
+section{padding:74px 0 40px;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+section:last-child{border-bottom:none}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+h1{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(38px,6vw,66px);line-height:.98;
+  letter-spacing:-2px;margin:16px 0 8px}
+h2{font-family:'Archivo','Noto Sans TC',sans-serif;font-weight:800;font-size:clamp(24px,3vw,33px);
+  letter-spacing:-.6px;margin:12px 0 6px}
+h3{font-weight:700;font-size:17px;margin:26px 0 12px;color:#fff}
+p.lead{font-size:16.5px;color:var(--ink-dim);max-width:70ch}
+.small{font-size:13px;color:var(--muted)}
+.hl-gold{color:var(--gold)} .hl-llm{color:var(--llm)} .hl-det{color:var(--det)}
+.hl-human{color:var(--human)} .hl-risk{color:var(--risk)} .hl-ext{color:var(--ext)}
+a.link{color:var(--ext);text-decoration:none;border-bottom:1px dotted var(--ext)}
+
+/* hero */
+.hero{padding-top:60px}
+.hero-line{display:inline-block;padding:6px 14px;border:1px solid var(--line2);border-radius:100px;
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-dim);margin-bottom:8px}
+.oneliner{margin-top:26px;padding:22px 24px;background:linear-gradient(100deg,var(--panel),transparent);
+  border-left:3px solid var(--gold);border-radius:0 var(--r) var(--r) 0;font-size:16px;color:var(--ink)}
+.oneliner b{color:var(--gold)}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{font-family:'JetBrains Mono',monospace;font-size:11.5px;padding:7px 12px;border-radius:8px;
+  background:var(--panel);border:1px solid var(--line);color:var(--ink-dim)}
+.chip b{color:#fff}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+.lg{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;padding:6px 12px;border-radius:8px;
+  background:var(--panel);border:1px solid var(--line)}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+.d-llm{background:var(--llm)} .d-det{background:var(--det)} .d-human{background:var(--human)}
+.d-ext{background:var(--ext)} .d-risk{background:var(--risk)}
+
+/* generic panel */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+
+/* ---------- system context diagram ---------- */
+.ctx{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:18px;align-items:stretch;margin-top:30px}
+.ctx-col{display:flex;flex-direction:column;gap:14px}
+.ctx-head{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:2px;color:var(--muted);text-align:center;margin-bottom:2px}
+.node{border-radius:12px;padding:14px 15px;border:1px solid var(--line2);background:var(--panel2);position:relative}
+.node .role{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;opacity:.85}
+.node .name{font-weight:700;font-size:15px;margin:3px 0 4px;color:#fff}
+.node .desc{font-size:12px;color:var(--muted);line-height:1.5}
+.node.ext{border-color:rgba(95,162,255,.4)} .node.ext .role{color:var(--ext)}
+.node.core{border:1.5px solid var(--gold);background:linear-gradient(160deg,#1a232f,#131b26);
+  box-shadow:0 0 0 4px rgba(242,193,78,.06)}
+.node.core .name{font-size:17px}
+.node.core .role{color:var(--gold)}
+.node.local{border-color:rgba(47,214,197,.38)} .node.local .role{color:var(--det)}
+.flowlbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);text-align:center;
+  letter-spacing:.5px;position:relative;padding:3px 0}
+.flowlbl::before{content:"→";color:var(--gold);margin-right:6px}
+.ctx-mid{justify-content:center}
+.corebox{display:flex;flex-direction:column;gap:10px}
+.stage-strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.stage-strip span{font-family:'JetBrains Mono',monospace;font-size:9.5px;padding:3px 6px;border-radius:5px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink-dim)}
+
+/* ---------- layered architecture ---------- */
+.arch{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.layer{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--panel);
+  display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.layer-t{font-weight:800;font-size:14px}
+.layer-t .lc{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);display:block;letter-spacing:1.5px}
+.layer-items{display:flex;flex-wrap:wrap;gap:8px}
+.mod{font-size:12.5px;padding:7px 12px;border-radius:8px;background:var(--panel2);border:1px solid var(--line2);color:var(--ink-dim)}
+.mod b{color:#fff;font-weight:600}
+.layer.l-cfg{border-left:3px solid var(--gold)}
+.layer.l-orch{border-left:3px solid var(--ext)}
+.layer.l-agent{border-left:3px solid var(--llm)}
+.layer.l-det{border-left:3px solid var(--det)}
+.layer.l-store{border-left:3px solid #8ea3bd}
+
+/* ---------- pipeline flow ---------- */
+.flow{margin-top:30px;position:relative}
+.step{display:grid;grid-template-columns:64px 1fr;gap:16px;margin-bottom:10px;position:relative}
+.step-rail{display:flex;flex-direction:column;align-items:center}
+.step-num{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;width:40px;height:40px;
+  border-radius:11px;display:grid;place-items:center;border:1px solid var(--line2);background:var(--panel2);flex:none}
+.step-conn{width:2px;flex:1;background:linear-gradient(var(--line2),transparent);margin:4px 0}
+.step-body{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:.18s}
+.step-body:hover{border-color:var(--line2);transform:translateX(3px)}
+.step-body .kind{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+.step-body .st{font-weight:700;font-size:15px;color:#fff;margin:2px 0 3px}
+.step-body .io{font-size:12.5px;color:var(--muted)}
+.step-body .io code{font-family:'JetBrains Mono',monospace;color:var(--ink-dim);font-size:11.5px;
+  background:rgba(255,255,255,.04);padding:1px 5px;border-radius:4px}
+.k-llm .step-num{border-color:var(--llm);color:var(--llm)} .k-llm .kind{color:var(--llm)}
+.k-det .step-num{border-color:var(--det);color:var(--det)} .k-det .kind{color:var(--det)}
+.k-human .step-num{border-color:var(--human);color:var(--human)} .k-human .kind{color:var(--human)}
+.gate .step-body{border-color:var(--human);background:linear-gradient(100deg,rgba(255,180,87,.09),var(--panel))}
+.gate.qgate .step-body{border-color:var(--det);background:linear-gradient(100deg,rgba(47,214,197,.08),var(--panel))}
+.gate .step-body .st::after{content:" ◂ GATE";font-family:'JetBrains Mono',monospace;font-size:10px;
+  color:var(--human);letter-spacing:1px}
+.gate.qgate .step-body .st::after{content:" ◂ BLOCKING";color:var(--det)}
+
+/* ---------- object model tree ---------- */
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px;align-items:start}
+@media(max-width:900px){.twocol{grid-template-columns:1fr}}
+.tree{font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.85;color:var(--ink-dim);
+  background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px;overflow-x:auto}
+.tree .dir{color:var(--gold)} .tree .cmt{color:var(--muted)} .tree .key{color:var(--det)}
+.hier{display:flex;flex-direction:column;gap:0}
+.hlvl{border:1px solid var(--line2);border-radius:11px;padding:14px 16px;margin:0 0 0 var(--ind,0);background:var(--panel);position:relative}
+.hlvl .ht{font-weight:800;font-size:15px} .hlvl .hd{font-size:12.5px;color:var(--muted);margin-top:3px}
+.hlvl.h1c{border-left:3px solid var(--ext)} .hlvl.h2c{border-left:3px solid var(--gold)} .hlvl.h3c{border-left:3px solid var(--det)}
+.hconn{height:16px;width:2px;background:var(--line2);margin-left:26px}
+
+/* ---------- data model card ---------- */
+.jsonbox{font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.75;background:var(--bg2);
+  border:1px solid var(--line);border-radius:12px;padding:20px;overflow-x:auto;white-space:pre;color:var(--ink-dim)}
+.jsonbox .k{color:#7fd6ff} .jsonbox .s{color:#c3e88d} .jsonbox .n{color:#f78c6c}
+.jsonbox .b{color:var(--llm)} .jsonbox .c{color:var(--muted)} .jsonbox .ad{color:var(--gold)}
+
+/* ---------- integrations table ---------- */
+.tbl{width:100%;border-collapse:collapse;margin-top:26px;font-size:13px}
+.tbl th{text-align:left;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line2)}
+.tbl td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-dim)}
+.tbl tr:hover td{background:rgba(255,255,255,.015)}
+.tbl .plat{font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+.tbl .plat .tag{font-family:'JetBrains Mono',monospace;font-size:9px;padding:2px 6px;border-radius:5px;letter-spacing:.5px}
+.tag.io-in{background:rgba(95,162,255,.14);color:var(--ext)}
+.tag.io-out{background:rgba(47,214,197,.14);color:var(--det)}
+.tag.io-both{background:rgba(242,193,78,.14);color:var(--gold)}
+.tbl code{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-dim)}
+.dir-arrow{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold)}
+
+/* risks */
+.risks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:26px}
+.risk{border:1px solid var(--line);border-left:3px solid var(--risk);border-radius:12px;padding:16px;background:var(--panel)}
+.risk .rn{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--risk)}
+.risk .rt{font-weight:700;font-size:14.5px;color:#fff;margin:4px 0 6px}
+.risk .rd{font-size:12.5px;color:var(--muted)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:920px){
+  .wrap{grid-template-columns:1fr}
+  nav{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+  .nav-list{display:flex;flex-wrap:wrap;gap:4px} .nav-foot{display:none}
+  .ctx{grid-template-columns:1fr} .layer{grid-template-columns:1fr;gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="brand">Auto<b>Podcast</b></div>
+  <div class="brand-sub mono">SYSTEM DESIGN BLUEPRINT</div>
+  <ul class="nav-list mono">
+    <li><a href="#overview" class="active"><span class="n">00</span>總覽 Overview</a></li>
+    <li><a href="#context"><span class="n">01</span>系統情境 Context</a></li>
+    <li><a href="#integrations"><span class="n">02</span>外部平台接口</a></li>
+    <li><a href="#arch"><span class="n">03</span>軟體架構 Layers</a></li>
+    <li><a href="#flow"><span class="n">04</span>每日流程 Pipeline</a></li>
+    <li><a href="#model"><span class="n">05</span>多節目模型</a></li>
+    <li><a href="#data"><span class="n">06</span>資料模型</a></li>
+    <li><a href="#risks"><span class="n">07</span>風險 / Spikes</a></li>
+  </ul>
+  <div class="nav-foot">
+    2026-07-01 · v1.0<br>
+    Tony Liu × Claude<br>
+    <span style="color:var(--gold)">MVP</span> = 多節目就緒架構 + 上線 1 節目
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ 00 OVERVIEW ============ -->
+<section id="overview" class="hero reveal">
+  <span class="hero-line mono">AUDIT DOCUMENT · 全自動 PODCAST 生產與分發</span>
+  <div class="eyebrow">00 / Overview</div>
+  <h1>AutoPodcast</h1>
+  <p class="lead">每天自動：選題 → 研究 → 逐字稿 → 用<span class="hl-gold">創作者本人的克隆聲音</span> TTS 合成 → mp3＋字幕＋shownotes → 更新 RSS 發布。內容定位：科技科普 ＋ 投資機會。</p>
+
+  <div class="oneliner">
+    核心原則：<b>「節目 = 純 config ＋ 資料；pipeline = 一份共用、show-agnostic 的程式碼，吃 <span class="mono">show_id</span> 當參數。」</b> 從第一天就多節目就緒。
+  </div>
+
+  <div class="meta-row">
+    <span class="chip">執行環境 · <b>本機 Apple Silicon Mac</b></span>
+    <span class="chip">TTS · <b>VoxCPM (MPS, Apache-2.0)</b></span>
+    <span class="chip">托管 · <b>Cloudflare R2</b></span>
+    <span class="chip">排程 · <b>launchd 每晚</b></span>
+    <span class="chip">語言 · <b>中英混合 (zh 為主)</b></span>
+    <span class="chip">閘門 · <b>人工審稿 (TTS 前)</b></span>
+  </div>
+
+  <div class="legend">
+    <span class="lg"><span class="dot d-llm"></span> 🤖 LLM Agent（需判斷/創意）</span>
+    <span class="lg"><span class="dot d-det"></span> ⚙️ 確定性步驟（可重現/零幻覺）</span>
+    <span class="lg"><span class="dot d-human"></span> 🧑 人工閘</span>
+    <span class="lg"><span class="dot d-ext"></span> 外部平台 / 接口</span>
+    <span class="lg"><span class="dot d-risk"></span> 風險 / 待驗證</span>
+  </div>
+</section>
+
+<!-- ============ 01 CONTEXT ============ -->
+<section id="context" class="reveal">
+  <div class="eyebrow">01 / System Context</div>
+  <h2>系統情境圖</h2>
+  <p class="lead">AutoPodcast 核心跑在你的 Mac 上。左邊是<span class="hl-ext">輸入與運算</span>來源，中間是<span class="hl-gold">核心 pipeline</span>，右邊是<span class="hl-det">儲存與分發</span>終點。資料由左向右流動。</p>
+
+  <div class="ctx">
+    <!-- INPUTS -->
+    <div class="ctx-col">
+      <div class="ctx-head">INPUT · COMPUTE</div>
+      <div class="node local" style="border-color:var(--gold)"><div class="role" style="color:var(--gold)">TRIGGER · 主要</div><div class="name">autopod（手動 one-liner）</div><div class="desc">開電腦時敲一行；可重入、冪等。launchd 為 optional 加分項</div></div>
+      <div class="node ext"><div class="role">LLM · 雲端 API</div><div class="name">Claude API</div><div class="desc">research / factcheck / outline / script / metadata 五個 agent</div></div>
+      <div class="node ext"><div class="role">WEB · 唯讀</div><div class="name">網路資料源</div><div class="desc">科技/財經媒體，供 research 蒐集素材＋來源連結</div></div>
+      <div class="node local"><div class="role">TTS · 本機 MPS</div><div class="name">VoxCPM</div><div class="desc">主力聲音克隆，逐段合成（Apache-2.0）</div></div>
+      <div class="node ext"><div class="role">TTS · 雲端 fallback</div><div class="name">Fish Audio</div><div class="desc">本地品質不足時的備援（~$0.12/集）</div></div>
+    </div>
+
+    <!-- CORE -->
+    <div class="ctx-col ctx-mid">
+      <div class="ctx-head">CORE · 你的 MAC</div>
+      <div class="node core corebox">
+        <div class="role">AUTOPODCAST ENGINE</div>
+        <div class="name">Orchestrator + Pipeline</div>
+        <div class="desc">每日掃所有節目 → 判斷今天輪到誰 → 逐節目跑 13 步流程。TTS 序列化，LLM 步驟可並行。</div>
+        <div class="stage-strip">
+          <span>research</span><span>factcheck</span><span>outline</span><span>script</span>
+          <span>Qgate</span><span>🧑gate</span><span>normalize</span><span>tts</span>
+          <span>assemble</span><span>QC</span><span>metadata</span><span>publish</span><span>memory</span>
+        </div>
+      </div>
+      <div class="flowlbl">產出 mp3 ＋ VTT 字幕 ＋ JSON 章節 ＋ RSS item</div>
+      <div class="node" style="border-color:var(--line2)"><div class="role" style="color:var(--human)">NOTIFY · 你</div><div class="name">推播 / Email</div><div class="desc">品質閘擋下、需審稿、已發布等事件通知</div></div>
+    </div>
+
+    <!-- STORAGE / DISTRIBUTION -->
+    <div class="ctx-col">
+      <div class="ctx-head">STORAGE · DISTRIBUTION</div>
+      <div class="node ext"><div class="role">STORAGE · 物件儲存</div><div class="name">Cloudflare R2</div><div class="desc">存 mp3 / 字幕 / 章節 / 封面 ＋ 靜態 rss.xml。經自家 redirect 間接層對外</div></div>
+      <div class="node ext"><div class="role">DIRECTORY · 唯拉取</div><div class="name">Apple Podcasts</div><div class="desc">一次性提交 feed URL；之後每 1–24h 自動抓新集數</div></div>
+      <div class="node ext"><div class="role">DIRECTORY · 唯拉取</div><div class="name">Spotify</div><div class="desc">一次性提交 feed URL；之後每 1–3h 自動抓</div></div>
+      <div class="node ext"><div class="role">FUTURE · 廣告追蹤</div><div class="name">Podscribe / DAI</div><div class="desc">預留 redirect 間接層，未來接 pixel 追蹤零改動</div></div>
+    </div>
+  </div>
+  <p class="small" style="margin-top:18px">★ 關鍵事實：<span class="hl-gold">「上傳到 Apple / Spotify」不存在</span>——分發靠 RSS，平台只 pull，不 push。一個 RSS feed = 一個節目，沒有網路級 feed。</p>
+</section>
+
+<!-- ============ 02 INTEGRATIONS ============ -->
+<section id="integrations" class="reveal">
+  <div class="eyebrow">02 / External Interfaces</div>
+  <h2>外部平台與接口</h2>
+  <p class="lead">每個外部依賴的方向、協定、傳遞什麼、何時發生。<span class="dir-arrow">→</span> 表示資料流向。</p>
+
+  <table class="tbl">
+    <thead><tr><th>平台 / 服務</th><th>方向</th><th>協定 / 接口</th><th>傳遞內容</th><th>時機 · 備註</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><div class="plat">Claude API <span class="tag io-both">IN·OUT</span></div></td>
+        <td class="dir-arrow">Mac ⇄ Anthropic</td>
+        <td><code>HTTPS / Anthropic SDK</code></td>
+        <td>prompt（soul/theme/memory/素材）→ 回傳 research/outline/transcript/metadata JSON</td>
+        <td>pipeline step 1–4、11。key 放 <code>.env</code>，絕不 per-show</td>
+      </tr>
+      <tr>
+        <td><div class="plat">網路資料源 <span class="tag io-in">IN</span></div></td>
+        <td class="dir-arrow">Web → Mac</td>
+        <td><code>HTTPS / web search + fetch</code></td>
+        <td>科技/財經新聞、數據、原文引用（附 URL 供 factcheck）</td>
+        <td>step 1 research、step 2 factcheck 交叉驗證</td>
+      </tr>
+      <tr>
+        <td><div class="plat">VoxCPM <span class="tag io-out">LOCAL</span></div></td>
+        <td class="dir-arrow">Mac 內 (MPS)</td>
+        <td><code>Python / PyTorch MPS</code></td>
+        <td>正規化文字 chunk ＋ 參考音 ＋ seed → wav 片段</td>
+        <td>step 8。逐段重錨參考音打敗漂移 #302。<span class="hl-risk">中英混合需先實測</span></td>
+      </tr>
+      <tr>
+        <td><div class="plat">Fish Audio <span class="tag io-both">IN·OUT</span></div></td>
+        <td class="dir-arrow">Mac ⇄ 雲端</td>
+        <td><code>HTTPS REST（fallback）</code></td>
+        <td>文字 ＋ 已上傳的克隆聲音 → 回傳音檔</td>
+        <td>本地品質/速度不足時啟用。藏在 <code>TTSBackend</code> 介面後</td>
+      </tr>
+      <tr>
+        <td><div class="plat">Cloudflare R2 <span class="tag io-out">OUT</span></div></td>
+        <td class="dir-arrow">Mac → R2</td>
+        <td><code>S3-compatible API</code></td>
+        <td>上傳 <code>episode.mp3</code> / <code>captions.vtt</code> / <code>chapters.json</code> / 封面 / <code>rss.xml</code></td>
+        <td>step 12 publish。公開網域 ＋ CORS ＋ redirect 間接層</td>
+      </tr>
+      <tr>
+        <td><div class="plat">自家 Redirect 層 <span class="tag io-both">OUT</span></div></td>
+        <td class="dir-arrow">聽眾 → 你 → R2</td>
+        <td><code>HTTP 302</code></td>
+        <td>enclosure URL <code>/e/&lt;show&gt;/&lt;ep&gt;</code> → 轉址到 R2 物件</td>
+        <td>未來接 pixel/prefix 追蹤的鉤子，MVP 只單純轉址</td>
+      </tr>
+      <tr>
+        <td><div class="plat">Apple Podcasts <span class="tag io-in">PULL</span></div></td>
+        <td class="dir-arrow">Apple → feed</td>
+        <td><code>RSS 2.0 + itunes + podcast:*</code></td>
+        <td>Apple 定期拉取 <code>rss.xml</code>，讀新 <code>&lt;item&gt;</code></td>
+        <td>上架一次性提交（需暫時公開 owner email）。之後永不重送。傳播 1–24h</td>
+      </tr>
+      <tr>
+        <td><div class="plat">Spotify <span class="tag io-in">PULL</span></div></td>
+        <td class="dir-arrow">Spotify → feed</td>
+        <td><code>RSS 2.0 + podcast:*</code></td>
+        <td>同上，定期拉取</td>
+        <td>提交 feed URL + 8 碼 email 驗證。傳播 1–3h。禁止冒充他人聲音</td>
+      </tr>
+      <tr>
+        <td><div class="plat">autopod / launchd <span class="tag io-both">LOCAL</span></div></td>
+        <td class="dir-arrow">你 / macOS → Mac</td>
+        <td><code>shell one-liner（主）· plist（選配）</code></td>
+        <td>觸發 <code>run_daily.py</code>（可重入、冪等）</td>
+        <td>筆電非常開機 → 手動 <code>autopod</code> 為主；launchd 睡眠喚醒補跑為選配</td>
+      </tr>
+      <tr>
+        <td><div class="plat">通知你 <span class="tag io-out">OUT</span></div></td>
+        <td class="dir-arrow">Mac → 你</td>
+        <td><code>推播 / Email</code></td>
+        <td>「需審稿」「品質閘擋下」「已發布＋傳播窗口」「失敗」</td>
+        <td>人工閘與維運可觀測性的核心</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:16px">合規接口：Apple §1.11 / Spotify 要求 <span class="hl-gold">明確揭露 AI 生成</span>（音檔內＋metadata 都要）；只克隆自己的聲音；TTS 只用可商用授權權重（<span class="hl-risk">CC-BY-NC 即使自己聲音也禁商用</span>）。</p>
+</section>
+
+<!-- ============ 03 ARCH ============ -->
+<section id="arch" class="reveal">
+  <div class="eyebrow">03 / Software Architecture</div>
+  <h2>軟體架構（分層）</h2>
+  <p class="lead">五層。上層是設定與編排，中層是可抽換的能力（agent／backend），下層是儲存與分發。共用程式碼吃 <span class="mono">show_id</span>，對每個節目都一樣。</p>
+
+  <div class="arch">
+    <div class="layer l-cfg">
+      <div class="layer-t">設定層<span class="lc">CONFIG</span></div>
+      <div class="layer-items">
+        <span class="mod"><b>network.yaml</b> 共用規則/禁語/響度/揭露</span>
+        <span class="mod"><b>show.yaml</b> per-show 元資料/cadence/hosts</span>
+        <span class="mod"><b>soul.md · theme.md</b> 人設/主題</span>
+        <span class="mod"><b>pronunciations.yaml</b> 唸法</span>
+        <span class="mod"><b>.env</b> 密鑰</span>
+      </div>
+    </div>
+    <div class="layer l-orch">
+      <div class="layer-t">編排層<span class="lc">ORCHESTRATION</span></div>
+      <div class="layer-items">
+        <span class="mod"><b>run_daily.py</b> 掃節目 · 判斷今日排程</span>
+        <span class="mod"><b>Job Queue</b> 分階段 · 冪等 · 可 resume</span>
+        <span class="mod"><b>並行策略</b> LLM 並行 / <span class="hl-det">TTS 序列化 (concurrency=1)</span></span>
+        <span class="mod"><b>Notifier</b> 失敗/審稿/發布</span>
+      </div>
+    </div>
+    <div class="layer l-agent">
+      <div class="layer-t">Agent 層<span class="lc">🤖 LLM</span></div>
+      <div class="layer-items">
+        <span class="mod"><b>research</b></span><span class="mod"><b>factcheck</b></span>
+        <span class="mod"><b>outline</b></span><span class="mod"><b>script</b></span>
+        <span class="mod"><b>metadata</b></span>
+        <span class="mod" style="border-style:dashed">讀 <b>memory</b> 當 context</span>
+      </div>
+    </div>
+    <div class="layer l-det">
+      <div class="layer-t">確定性層<span class="lc">⚙️ DETERMINISTIC</span></div>
+      <div class="layer-items">
+        <span class="mod"><b>quality_gate</b> 阻擋式</span>
+        <span class="mod"><b>normalize</b> WeTextProcessing</span>
+        <span class="mod"><b>TTSBackend</b> 介面 → VoxCPM / FishAudio</span>
+        <span class="mod"><b>assemble</b> crossfade · 響度</span>
+        <span class="mod"><b>audio_qc</b></span>
+        <span class="mod"><b>rss_builder</b></span>
+      </div>
+    </div>
+    <div class="layer l-store">
+      <div class="layer-t">儲存 / 分發<span class="lc">STORAGE · DIST</span></div>
+      <div class="layer-items">
+        <span class="mod"><b>episodes/</b> 每步 artifact 檔</span>
+        <span class="mod"><b>memory/</b> 跨集記憶</span>
+        <span class="mod"><b>feeds/&lt;show&gt;.xml</b></span>
+        <span class="mod"><b>R2 uploader</b></span>
+        <span class="mod"><b>redirect 間接層</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 FLOW ============ -->
+<section id="flow" class="reveal">
+  <div class="eyebrow">04 / Daily Pipeline</div>
+  <h2>每日流程（13 步）</h2>
+  <p class="lead">每步輸入/輸出皆為 episode 資料夾內的 artifact 檔，可獨立重跑、可 resume。<span class="hl-det">品質閘（阻擋）</span> → <span class="hl-human">人工閘</span> → 才進 TTS，因為 TTS 慢又吃機器，絕不燒爛稿。</p>
+
+  <div class="flow">
+    <div class="step k-llm"><div class="step-rail"><div class="step-num">01</div><div class="step-conn"></div></div>
+      <div class="step-body"><div class="kind">🤖 research</div><div class="st">選題 ＋ 素材蒐集</div>
+      <div class="io">theme.md ＋ memory <code>→</code> <code>research.json</code>（選題＋3–5 素材＋來源 URL）</div></div></div>
+
+    <div class="step k-llm"><div class="step-rail"><div class="step-num">02</div><div class="step-conn"></div></div>
+      <div class="step-body"><div class="kind">🤖 factcheck</div><div class="st">事實查核</div>
+      <div class="io">交叉驗證數字/引用、標記存疑 <code>→</code> <code>research.checked.json</code></div></div></div>
+
+    <div class="step k-llm"><div class="step-rail"><div class="step-num">03</div><div class="step-conn"></div></div>
+      <div class="step-body"><div class="kind">🤖 outline</div><div class="st">節目大綱</div>
+      <div class="io">＋ soul ＋ episode_structure <code>→</code> <code>outline.json</code>（冷開場/主題/看法/QA/CTA）</div></div></div>
+
+    <div class="step k-llm"><div class="step-rail"><div class="step-num">04</div><div class="step-conn"></div></div>
+      <div class="step-body"><div class="kind">🤖 script</div><div class="st">逐字稿（typed-segment）</div>
+      <div class="io">＋ soul ＋ memory <code>→</code> <code>transcript.json</code>（含免責、揭露、空 ad slot）</div></div></div>
+
+    <div class="step k-det gate qgate"><div class="step-rail"><div class="step-num">05</div><div class="step-conn"></div></div>
+      <div class="step-body"><div class="kind">⚙️ quality_gate</div><div class="st">阻擋式品質閘</div>
+      <div class="io">查事實有來源 · 禁語密度 · 發音覆蓋 · 長度。<span class="hl-risk">fail → 擋下並通知</span></div></div></div>
+
+    <div class="step k-human gate"><div class="step-rail"><div class="step-num">06</div><div class="step-conn"></div></div>
+      <div class="step-body"><div class="kind">🧑 human review</div><div class="st">人工審稿閘</div>
+      <div class="io">通知你 → 檢視/編輯 <code>transcript.json</code> → 一鍵核准（寫 <code>approved</code>）</div></div></div>
+
+    <div class="step k-det"><div class="step-rail"><div class="step-num">07</div><div class="step-conn"></div></div>
+      <div class="step-body"><div class="kind">⚙️ normalize</div><div class="st">可唸化正規化</div>
+      <div class="io">WeTextProcessing：縮寫大寫逐字母 · mask 型號名 · 數字轉唸法 · chunk &lt;200 字</div></div></div>
+
+    <div class="step k-det"><div class="step-rail"><div class="step-num">08</div><div class="step-conn"></div></div>
+      <div class="step-body"><div class="kind">⚙️ tts · 序列化</div><div class="st">VoxCPM 逐段合成</div>
+      <div class="io">同一參考音每段重錨 ＋ 固定 seed <code>→</code> <code>clips/*.wav</code>（speaker→voice_ref）</div></div></div>
+
+    <div class="step k-det"><div class="step-rail"><div class="step-num">09</div><div class="step-conn"></div></div>
+      <div class="step-body"><div class="kind">⚙️ assemble</div><div class="st">拼接 ＋ 響度</div>
+      <div class="io">0.15s crossfade · 修長靜音 · −16 LUFS/−1 dBTP · mono CBR 96k <code>→</code> <code>episode.mp3</code></div></div></div>
+
+    <div class="step k-det"><div class="step-rail"><div class="step-num">10</div><div class="step-conn"></div></div>
+      <div class="step-body"><div class="kind">⚙️ audio_qc</div><div class="st">音檔自動檢查</div>
+      <div class="io">靜音 / 長度 / 爆音偵測 → pass/fail</div></div></div>
+
+    <div class="step k-llm"><div class="step-rail"><div class="step-num">11</div><div class="step-conn"></div></div>
+      <div class="step-body"><div class="kind">🤖 metadata</div><div class="st">標題 / shownotes / 字幕 / 章節</div>
+      <div class="io">標題(&lt;60字) · 描述(前120字) · HTML shownotes · <code>captions.vtt</code> · <code>chapters.json</code></div></div></div>
+
+    <div class="step k-det"><div class="step-rail"><div class="step-num">12</div><div class="step-conn"></div></div>
+      <div class="step-body"><div class="kind">⚙️ publish</div><div class="st">上傳 R2 ＋ 更新 RSS</div>
+      <div class="io">上傳資產 → 寫 <code>&lt;item&gt;</code>（穩定 guid · enclosure 含 byte 長 · transcript/chapters/person）</div></div></div>
+
+    <div class="step k-det"><div class="step-rail"><div class="step-num">13</div></div>
+      <div class="step-body"><div class="kind">⚙️ memory_write</div><div class="st">跨集記憶回寫</div>
+      <div class="io">本集摘要 · 新敘事線 · 埋梗 <code>→</code> <code>memory/</code>（下集連續性 ＋ 反 sameness）</div></div></div>
+  </div>
+</section>
+
+<!-- ============ 05 MODEL ============ -->
+<section id="model" class="reveal">
+  <div class="eyebrow">05 / Multi-Show Model</div>
+  <h2>多節目物件模型</h2>
+  <p class="lead">業界通用三層：<span class="hl-ext">Network</span>（共用規則）→ <span class="hl-gold">Show</span>（各自人設/聲音/feed）→ <span class="hl-det">Episode</span>（音檔/覆寫）。一個 feed = 一個節目。</p>
+
+  <div class="twocol">
+    <div>
+      <div class="hier">
+        <div class="hlvl h1c"><div class="ht">🌐 Network（network.yaml）</div><div class="hd">共用：編輯準則 · 禁語表 · 品質閘門檻 · 響度目標 · 編碼 · AI 揭露字串 · base_url</div></div>
+        <div class="hconn"></div>
+        <div class="hlvl h2c" style="--ind:26px"><div class="ht">🎙️ Show（shows/&lt;id&gt;/）</div><div class="hd">per-show：title · author · owner · category · language · cadence · <b>hosts[1..N]</b> · soul · theme · voice · memory · ad_config · artwork · feed</div></div>
+        <div class="hconn" style="margin-left:52px"></div>
+        <div class="hlvl h3c" style="--ind:52px"><div class="ht">📼 Episode（episodes/&lt;date&gt;/）</div><div class="hd">每集：outline · transcript · clips · episode.mp3 · captions · chapters · metadata · 一次性覆寫</div></div>
+      </div>
+      <p class="small" style="margin-top:14px">MVP：hosts 只有 1（單人獨白），但 schema＋TTS 介面為 <span class="hl-gold">1..N</span> 預留——未來混第二個聲音只改 config，pipeline 不動。</p>
+    </div>
+
+    <div class="tree">
+<span class="dir">autopodcast/</span>
+├─ network.yaml        <span class="cmt"># 共用設定</span>
+├─ .env                <span class="cmt"># 密鑰</span>
+├─ <span class="dir">shows/</span>
+│  └─ <span class="dir">tech-invest/</span>
+│     ├─ show.yaml     <span class="cmt"># per-show 元資料</span>
+│     ├─ soul.md       <span class="cmt"># 人設</span>
+│     ├─ theme.md      <span class="cmt"># 主題+結構模板</span>
+│     ├─ pronunciations.yaml
+│     ├─ <span class="dir">voice/</span> <span class="key">&lt;host_id&gt;.wav</span>
+│     ├─ <span class="dir">memory/</span>       <span class="cmt"># 跨集記憶</span>
+│     ├─ ad_config.yaml
+│     ├─ <span class="dir">assets/</span>       <span class="cmt"># 封面/片頭尾樂</span>
+│     └─ <span class="dir">episodes/</span><span class="key">&lt;YYYY-MM-DD&gt;/</span>
+├─ <span class="dir">feeds/</span><span class="key">&lt;show_id&gt;.xml</span>  <span class="cmt"># 一節目一 feed</span>
+├─ <span class="dir">pipeline/</span>          <span class="cmt"># 共用程式碼</span>
+├─ <span class="dir">backends/tts/</span>      <span class="cmt"># TTSBackend 實作</span>
+└─ run_daily.py        <span class="cmt"># orchestrator</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 DATA ============ -->
+<section id="data" class="reveal">
+  <div class="eyebrow">06 / Data Model</div>
+  <h2>資料模型 · transcript.json</h2>
+  <p class="lead">人工審核點就是這個檔。<span class="hl-gold">廣告是第一級 typed-segment</span>（DAI 心智模型）——MVP <code class="mono">filled:false</code> 放自我推廣 CTA，未來接金主只改此物件，pipeline 完全不動。</p>
+
+  <div class="jsonbox">{
+  <span class="k">"episode_id"</span>: <span class="s">"2026-07-01"</span>, <span class="k">"show_id"</span>: <span class="s">"tech-invest"</span>,
+  <span class="k">"approved"</span>: <span class="b">false</span>,          <span class="c">// 🧑 人工閘核准後才 true</span>
+  <span class="k">"segments"</span>: [
+    {
+      <span class="k">"id"</span>: <span class="n">1</span>, <span class="k">"type"</span>: <span class="s">"content"</span>, <span class="k">"role"</span>: <span class="s">"cold_open"</span>,
+      <span class="k">"speaker"</span>: <span class="s">"tony"</span>,      <span class="c">// → 對應 hosts[].voice_ref</span>
+      <span class="k">"text"</span>: <span class="s">"..."</span>
+    },
+    <span class="ad">{                              // ◂ 廣告 slot（第一級公民）</span>
+      <span class="ad">"id"</span>: <span class="n">7</span>, <span class="ad">"type"</span>: <span class="s">"ad"</span>, <span class="ad">"position"</span>: <span class="s">"midroll"</span>,
+      <span class="ad">"speaker"</span>: <span class="s">"tony"</span>, <span class="ad">"filled"</span>: <span class="b">false</span>,   <span class="c">// MVP = 未填 = 自我推廣</span>
+      <span class="ad">"ad_ref"</span>: <span class="b">null</span>, <span class="ad">"promo_code"</span>: <span class="b">null</span>, <span class="ad">"vanity_url"</span>: <span class="b">null</span>,
+      <span class="ad">"campaign_id"</span>: <span class="b">null</span>, <span class="ad">"disclosure_required"</span>: <span class="b">false</span>,
+      <span class="ad">"text"</span>: <span class="s">"&lt;self-promo CTA 預設文字&gt;"</span>
+    <span class="ad">}</span>
+  ],
+  <span class="k">"disclaimer"</span>: <span class="s">"以上內容為資訊分享，非投資建議。"</span>,
+  <span class="k">"ai_disclosure"</span>: <span class="s">"本節目由 AI 以授權克隆聲音生成。"</span>
+}</div>
+
+  <div class="twocol" style="margin-top:20px">
+    <div class="panel"><h3 style="margin-top:0">章節 = segment 邊界</h3>
+      <p class="small"><code>chapters.json</code>（v1.2.0）由 assemble 後各 segment 起始時間自動產生；<code>captions.vtt</code> 由 transcript ＋ 時間軸產生。<span class="hl-gold">AI pipeline 免費得到人類節目常偷懶的 transcript / chapters / SEO。</span></p>
+    </div>
+    <div class="panel"><h3 style="margin-top:0">跨集記憶</h3>
+      <p class="small"><code>episodes.jsonl</code> 每集摘要 · <code>threads.yaml</code> 進行中敘事線 · <code>qa_pool.yaml</code> 題庫。research/script 讀它當 context，step 13 回寫。<span class="hl-risk">多節目 sameness 對策</span>：per-show 獨立記憶＋風格。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 RISKS ============ -->
+<section id="risks" class="reveal">
+  <div class="eyebrow">07 / Risks & Spikes</div>
+  <h2>風險與必做 Spike（依序）</h2>
+  <p class="lead">實作前依序驗證，第一個沒過就先解決它再往下。</p>
+  <div class="risks">
+    <div class="risk"><div class="rn">SPIKE 01 · 最高風險</div><div class="rt">VoxCPM 中英混合實測</div><div class="rd">用你的中英混雜稿＋參考音實測品質、速度、漂移。無公開 code-switch benchmark，必須自驗。不行 → fallback Fish Audio。</div></div>
+    <div class="risk"><div class="rn">SPIKE 02</div><div class="rt">響度鏈 A/B</div><div class="rd">TTS 音檔 loudnorm vs peak+HPF+limiter 何者無 pumping。目標 −16 LUFS / −1 dBTP。</div></div>
+    <div class="risk"><div class="rn">SPIKE 03</div><div class="rt">RSS 驗證</div><div class="rd">產出 feed 過 Apple/Podbase validator，guid 永久不變、enclosure byte length 正確。</div></div>
+    <div class="risk"><div class="rn">SPIKE 04</div><div class="rt">R2 ＋ redirect 間接層</div><div class="rd">公開網域、CORS、302 轉址行為。</div></div>
+    <div class="risk" style="border-left-color:var(--det)"><div class="rn" style="color:var(--det)">SPIKE 05 · 已定案</div><div class="rt">手動 one-liner 觸發（主要）</div><div class="rd">筆電非常開機 → <code>autopod</code> 一行指令，可重入：盡量推到人工閘 → 你核准 → 再敲一次推到發布。冪等、可 resume、可補日期。launchd 降為 optional。</div></div>
+  </div>
+  <p class="small" style="margin-top:22px;color:var(--muted)">對應 spec：<code>docs/superpowers/specs/2026-07-01-autopodcast-design.md</code> · 記憶錨點：<code>CLAUDE.md</code></p>
+</section>
+
+</main>
+</div>
+
+<script>
+// scrollspy
+const links=[...document.querySelectorAll('.nav-list a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const spy=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){
+    const id='#'+e.target.id;
+    links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')===id));
+  }});
+},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>s&&spy.observe(s));
+// reveal
+const rev=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rev.unobserve(e.target)}});
+},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>rev.observe(el));
+</script>
+</body>
+</html>
