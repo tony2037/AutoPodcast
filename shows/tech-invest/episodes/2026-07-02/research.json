@@ -1,42 +1,42 @@
 {
-  "topic_title": "HBM 才是 AI 算力真正的瓶頸：NVIDIA 開始逼供應商交 16 層堆疊，這場記憶體軍備賽誰吃到肉",
-  "hook": "NVIDIA 上季營收 816 億美元、年增 85%，但真正卡住整個 AI 產業的不是 GPU，是塞在旁邊那幾顆記憶體——HBM。",
-  "summary": "市場焦點都在 NVIDIA 的財報數字，但供應鏈的真實瓶頸在 HBM。每一代加速器的記憶體容量都在往上跳，NVIDIA 已經在逼三星、SK 海力士、美光交 16 層堆疊 HBM，2027 年合約價談判膠著、漲價與需求同步走強。這把三家記憶體廠推上了 AI 供應鏈最關鍵、也最賺的位置。",
+  "topic_title": "AI 四巨頭 6000 億美元資本支出軍備競賽：錢最後流去哪裡？",
+  "hook": "先講數字：2026 年 Google、Microsoft、Meta、Amazon 四家的 AI 資本支出加起來超過 6000 億美元——這已經不是科技新聞，是國家級基建等級的錢。",
+  "summary": "雲端巨頭的 CapEx 正在暴衝，市場焦點常只看 NVIDIA，但這波錢會沿著供應鏈往下滲透：HBM、先進封裝、關鍵材料，甚至電力與電網。這集拆解錢的流向，看誰是真受惠、誰只是被市場提前反映。",
   "points": [
     {
-      "claim": "NVIDIA 財報創新高，但成長引擎背後靠的是記憶體堆疊量的提升",
-      "detail": "NVIDIA FY2026 Q1（截至 2026/4/26）營收 816 億美元，季增 20%、年增 85%；前一季 Q4 也是 681 億美元、年增 73%。連續高成長背後，Rubin Ultra 大幅提升單顆 GPU 的 HBM 容量。",
-      "source_url": "https://investor.nvidia.com/financial-info/financial-reports/default.aspx"
+      "claim": "AI 四巨頭 2026 年資本支出預估超過 6000 億美元",
+      "detail": "Google、Microsoft、Meta、Amazon 四家 2026 年 AI 相關 CapEx 合計預估超過 6000 億美元；若把北美 4 大 CSP 加甲骨文算進來，資本支出今年成長 61% 至 3851 億美元，2026 年再成長 18% 至 4539 億美元。這代表科技公司正從輕資產轉向重資產模式。",
+      "source_url": "https://havingchien.substack.com/p/ai-613"
     },
     {
-      "claim": "NVIDIA 已正式向供應商施壓，要求最快 2026 Q4 交貨 16 層堆疊 HBM",
-      "detail": "據市場消息，NVIDIA 逼三星、SK 海力士、美光加速 16 層堆疊 HBM 研發，把交貨時程往前拉，等於把記憶體廠的良率與產能逼到極致。",
-      "source_url": "https://today.line.me/tw/v3/article/pe1Ze5N"
+      "claim": "NVIDIA 最新一季營收 816 億美元、年增暴衝",
+      "detail": "NVIDIA FY2027 Q1（截至 2026 年 4 月 26 日）營收創紀錄 816 億美元，季增 20%；FY2026 Q4 為 681 億美元。市場焦點是這波 CapEx 的第一站——但真正的護城河是 CUDA 生態、軟硬整合與整機架構，不只是晶片性能。",
+      "source_url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2027"
     },
     {
-      "claim": "2027 年 HBM 合約價談判膠著，漲價與需求同步走強",
-      "detail": "TrendForce 指出，Vera Rubin SOCAMM 容量下修是供應端限制、非需求下修；每台 server 的 HBM 需求由 NVIDIA Rubin Ultra 與 Google TPU 等 AI ASIC 雙引擎撐在高檔。",
-      "source_url": "https://www.trendforce.com.tw/research/download/RP260609UA"
+      "claim": "錢的第二站：HBM、先進封裝、關鍵材料吃到最多",
+      "detail": "資策會 MIC 指出 AI 需求會讓供應鏈資源向先進製程、HBM、先進封裝、關鍵材料與高階基板集中，往高毛利、高門檻靠攏。SEMI 數據：2025 全球半導體材料市場年增 6.8% 達 732 億美元創新高。日月光 LEAP 先進封裝部門 2026 年營收上看 35 億美元。",
+      "source_url": "https://www.eettaiwan.com/20260615nt21-mic-taiwan-semiconductor-memory-industry-trends-2026-hbm4-mram/"
     },
     {
-      "claim": "HBM 正在吃掉更多晶圓產能，且每代加速器容量都在上升",
-      "detail": "SemiAnalysis 的 Dylan Patel 指出，AI 推理與 long context 進一步拉高記憶體需求；HBM 佔用產能上升，排擠傳統記憶體，供需失衡加劇。",
-      "source_url": "https://techorange.com/2026/03/16/semianalysis-dylan-patel/"
+      "claim": "錢的第三站也是最被低估的：電力與電網",
+      "detail": "高盛估未來十年歐洲電力需求因資料中心快速擴張可能增加 4–5 成，輸配電支出還需近 8000 億歐元（約新台幣 28 兆），太陽能與風電投資需近 8500 億歐元（約新台幣 30 兆）。算力再強也要餵電，電力設備與電網是延遲受惠的隱形贏家。",
+      "source_url": "https://e-info.org.tw/node/240066"
     },
     {
-      "claim": "AI 資料中心資本支出仍在狂飆，撐住整條記憶體需求",
-      "detail": "2026 全球 IT 支出預估衝上 6.31 兆美元，其中資料中心系統年增率達 55.8%；字節跳動今年資本支出計畫超過人民幣 2,000 億元、增 25%，AWS 光喬治亞州一地就投至少 110 億美元。",
-      "source_url": "https://pchome.megatime.com.tw/news/cat2/20260511/77846684389931329003.html"
+      "claim": "投資判斷該看的三件事：CapEx、擴建速度、供不應求訊號",
+      "detail": "判斷 AI 基建還有沒有延伸空間，重點放在雲端業者資本開支、資料中心擴建速度、電力與零組件是否供不應求。股價常先漲後震盪，因為市場提前反映預期；真正該追的是訂單與營收轉化能力，而非題材。",
+      "source_url": "https://readmo.cmoney.tw/article/e44a7e07-1b96-4b07-aec9-4e6e2f5bb466"
     }
   ],
   "sources": [
-    "https://investor.nvidia.com/financial-info/financial-reports/default.aspx",
-    "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
-    "https://www.trendforce.com.tw/research/download/RP260609UA",
-    "https://today.line.me/tw/v3/article/pe1Ze5N",
-    "https://techorange.com/2026/03/16/semianalysis-dylan-patel/",
-    "https://pchome.megatime.com.tw/news/cat2/20260511/77846684389931329003.html",
-    "https://money.udn.com/money/story/5604/9494099",
-    "https://finews.tw/bofa-top-ai-chip-stocks-2026/"
+    "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2027",
+    "https://havingchien.substack.com/p/ai-613",
+    "https://www.esunsec.com.tw/article/post/478",
+    "https://www.eettaiwan.com/20260615nt21-mic-taiwan-semiconductor-memory-industry-trends-2026-hbm4-mram/",
+    "https://www.storm.mg/article/11131023",
+    "https://e-info.org.tw/node/240066",
+    "https://readmo.cmoney.tw/article/e44a7e07-1b96-4b07-aec9-4e6e2f5bb466",
+    "https://vocus.cc/article/699fb9b2fd8978000117623d"
   ]
 }

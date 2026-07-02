@@ -2,3 +2,77 @@
 ① research：上網蒐集素材（DuckDuckGo）…
    取得素材 4543 字
 ① research：選題 + 整理…
+   選題：AI 四巨頭 6000 億美元資本支出軍備競賽：錢最後流去哪裡？
+   鉤子：先講數字：2026 年 Google、Microsoft、Meta、Amazon 四家的 AI 資本支出加起來超過 6000 億美元——這已經不是科技新聞，是國家級基建等級的錢。
+② factcheck：查核…
+   safe_to_use=True notes=5
+③ outline：編排段落…
+   段落數=8
+④ script：寫逐字稿…
+   工作標題：AI 6000 億美元軍備競賽：這筆錢最後流去哪？  段數=8
+⑤ quality_gate：檢查…
+   ✅ 通過
+⑥ human gate：--auto-approve 自動核准。
+⑦ TTS：openbmb/VoxCPM-0.5B（ASR 閘 large-v3）逐句合成…
+   快路徑：retry_badcase 限長 + 不迴圈內 ASR（最終整段 QC）
+    ✅ [cold_open] cps=6.5 try=1 (6.6s) :: 歡迎回來。先講數字：有分析預估，兩千零二十六 年
+    ✅ [cold_open] cps=8.3 try=1 (4.8s) :: Meta、Amazon 這四家的 AI 資本支出
+    ✅ [cold_open] cps=5.2 try=1 (7.5s) :: 這數字我先標清楚，是預估、來源是一份個人分析，不
+    ✅ [cold_open] cps=3.4 try=1 (8.6s) :: 但講白了，這已經不是科技新聞的規模，是國家級基建
+    ✅ [cold_open] cps=6.5 try=1 (6.7s) :: 這集我不聊 NVIDIA 股價漲跌，我要拆的是—
+    ✅ [chit_chat] cps=4.1 try=1 (8.7s) :: 說真的，最近大家眼睛都盯著 NVIDIA，好像整
+    ✅ [chit_chat] cps=6.1 try=1 (6.9s) :: 但我這個工程師的職業病是——看到一大筆錢，我會忍
+    ✅ [chit_chat] cps=6.1 try=1 (2.8s) :: 錢進來只是第一站，後面還有好幾站。
+    ✅ [chit_chat] cps=6.1 try=1 (5.3s) :: 所以今天主軸很單純：我們沿著供應鏈，一站一站把錢
+    ✅ [main] cps=5.0 try=1 (7.0s) :: 先講規模。有一份分析指出，如果把北美四大 CSP
+    ✅ [main] cps=6.2 try=1 (5.0s) :: 資本支出今年成長 百分之六十一、到 三千八百五十
+    ✅ [main] cps=6.0 try=1 (4.8s) :: 兩千零二十六 年再增 百分之十八、到 四千五百三
+    ✅ [main] cps=5.5 try=1 (3.8s) :: 這些都是預估數字，我先標明來源是外部分析。
+    ✅ [main] cps=5.0 try=1 (8.5s) :: 重點是趨勢：科技巨頭正從輕資產轉成重資產，開始像
+    ✅ [main] cps=8.2 try=1 (4.2s) :: 第一站是 NVIDIA，最新一季營收據報導來到 
+    ✅ [main] cps=6.8 try=1 (5.3s) :: 季增約 百分之二十——不過這是接近 兩千零二十六
+    ✅ [main] cps=6.6 try=1 (6.6s) :: 我提醒一下這數字要以官方 newsroom 為準
+    ✅ [main] cps=5.7 try=1 (6.0s) :: 不是單顆晶片有多快，是 CUDA 生態加上整機架
+    ✅ [main] cps=5.2 try=1 (8.2s) :: 第二站，是 HBM、先進封裝、關鍵材料。資策會 
+    ✅ [main] cps=4.6 try=1 (1.5s) :: 高門檻集中；。
+    ✅ [main] cps=6.0 try=1 (7.1s) :: SEMI 數據顯示 兩千零二十五 年半導體材料市
+    ✅ [main] cps=6.0 try=1 (6.7s) :: 日月光先進封裝部門 兩千零二十六 年營收上看 三
+    ✅ [main] cps=5.6 try=1 (4.6s) :: 尤其 兩千零二十六 的部分是財測預估，請當成方向
+    ✅ [main] cps=5.5 try=1 (3.8s) :: 第三站，也是我覺得最被低估的：電力跟電網。
+    ✅ [main] cps=5.6 try=1 (7.7s) :: 高盛估未來十年歐洲電力需求因資料中心可能增加四到
+    ✅ [main] cps=4.9 try=1 (8.3s) :: 算力再強也要餵電，這一站是延遲受惠的隱形玩家。這
+    ✅ [investment] cps=4.5 try=1 (3.1s) :: 從投資角度沿著供應鏈拆一次。
+    ✅ [investment] cps=6.9 try=1 (6.4s) :: 第一站 NVIDIA，機會最明顯，但問題是——已
+    ✅ [investment] cps=5.0 try=1 (9.0s) :: 第二站 HBM、先進封裝、關鍵材料，因為高門檻、
+    ✅ [investment] cps=5.4 try=1 (6.2s) :: 第三站電力設備跟電網，是那種現在沒人尖叫、但錢遲
+    ✅ [investment] cps=5.2 try=1 (8.3s) :: 我要提醒一個模式：股價常常先漲、再震盪，因為市場
+    ✅ [investment] cps=5.8 try=1 (3.8s) :: 以上引用的數字，來源都在，記得自己回去查證。
+    ✅ [opinion] cps=5.6 try=1 (3.0s) :: 接下來是我個人看法，不是投資建議。
+    ✅ [opinion] cps=6.2 try=1 (5.8s) :: 我自己的判斷是：真正該追的，是訂單能不能轉成營收
+    ✅ [opinion] cps=5.2 try=1 (8.8s) :: 要判斷這波基建還有沒有空間，我只看三件事——第一
+    ✅ [opinion] cps=5.3 try=1 (6.4s) :: 第二，資料中心的擴建速度；第三，電力跟關鍵零組件
+    ✅ [opinion] cps=5.3 try=1 (6.4s) :: 這三件同時亮綠燈，這局就還沒完。再次強調，這是我
+    ✅ [qa] cps=3.9 try=1 (6.7s) :: 來回答兩個假想提問。第一個：『六千 億會不會是泡
+    ✅ [qa] cps=5.8 try=1 (3.6s) :: 』我的答案是——關鍵看訂單能不能轉成營收。
+    ✅ [qa] cps=4.0 try=1 (11.3s) :: 如果錢砸下去、算力租得出去、有人付費，那就是實需
+    ✅ [qa] cps=5.3 try=1 (7.2s) :: 分清楚題材跟真實需求，這是重點。第二個：『散戶怎
+    ✅ [qa] cps=5.0 try=1 (7.9s) :: 電力設備跟電網是延遲受惠，聽起來很香，但我要老實
+    ✅ [qa] cps=4.5 try=1 (5.1s) :: 不是幾季就見效。這段也是個人看法，非投資建議。
+    ✅ [ad_slot] cps=6.3 try=1 (6.5s) :: 插一句自我推廣。如果你喜歡這種從工程師視角、把一
+    ✅ [ad_slot] cps=6.3 try=1 (5.0s) :: 拜託幫我按個訂閱，也把這集分享給身邊那個天天在看
+    ✅ [ad_slot] cps=6.4 try=1 (2.6s) :: 你的訂閱，就是我繼續拆下去的動力。
+    ✅ [outro] cps=5.4 try=1 (7.4s) :: 快速總結：這筆錢從 NVIDIA 出發，一路流到
+    ✅ [outro] cps=4.7 try=1 (6.4s) :: 最後落到電力跟電網。別只盯著第一站，真正有意思的
+    ✅ [outro] cps=5.3 try=1 (4.7s) :: 以上為資訊與個人觀點分享，非投資建議。我們下集見
+⑧ 音檔：episode.mp3  長度 291.9s
+⑨ audio_qc：ASR 回轉比對（隔離子進程）…
+   逐句驗證：接受 49/49
+   整段 CER 0.487  長度比 1.021
+⑩ metadata：標題/描述/shownotes…
+   標題：AI 6000 億美元軍備競賽：資本流向拆解｜NVIDIA 只是第一站
+⑪ 字幕 captions.srt/.vtt + chapters.json
+════ 完成 ════
+產出目錄：/Users/tonyliu/workspace/AutoPodcast/shows/tech-invest/episodes/2026-07-02
+  節目音檔：episode.mp3（291.9s）
+  逐字稿：transcript.json / captions.srt / captions.vtt
+  agent 產出：research/factcheck/outline/metadata.json
