@@ -66,6 +66,44 @@ def synthesize_verified(
     return best  # type: ignore[return-value]
 
 
+def synthesize_length_checked(
+    text: str,
+    backend: TTSBackend,
+    ref_wav_path: str,
+    ref_text: str | None,
+    *,
+    max_attempts: int = 3,
+    base_seed: int = 1234,
+    min_cps: float = 2.5,
+    max_cps: float = 11.0,
+    min_dur: float = 0.7,
+    target_cps: float = 5.0,
+    timesteps_schedule: tuple[int, ...] = (30, 30, 40),
+) -> VerifiedChunk:
+    """純長度守門（不需 ASR，快）：以「字/秒」判斷掉字(太快)或拖長/重複(太慢)，
+    異常就換 seed 重生；全失敗挑語速最接近 target_cps 的。len_ratio 欄存 cps 供記錄。"""
+    from autopodcast.tts.base import TTSRequest
+    best: VerifiedChunk | None = None
+    best_score = 1e9
+    for i in range(max_attempts):
+        ts = timesteps_schedule[min(i, len(timesteps_schedule) - 1)]
+        res = backend.synthesize(TTSRequest(
+            text=text, ref_wav_path=ref_wav_path, ref_text=ref_text,
+            seed=base_seed + i * 1000, timesteps=ts))
+        dur = len(res.audio) / res.sample_rate
+        cps = len(text) / dur if dur > 0 else 1e9
+        ok = dur >= min_dur and min_cps <= cps <= max_cps
+        vc = VerifiedChunk(text=text, audio=res.audio, sample_rate=res.sample_rate,
+                           cer=-1.0, len_ratio=round(cps, 2), attempts=i + 1,
+                           accepted=ok, asr_text="")
+        if ok:
+            return vc
+        score = abs(cps - target_cps)
+        if best is None or score < best_score:
+            best, best_score = vc, score
+    return best  # type: ignore[return-value]
+
+
 def _in_len(c: VerifiedChunk, lo: float, hi: float) -> bool:
     return lo <= c.len_ratio <= hi
 

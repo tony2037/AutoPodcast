@@ -9,7 +9,7 @@ from autopodcast.config import ShowContext
 from autopodcast.models import Segment
 from autopodcast.text.normalize import normalize_codeswitch
 from autopodcast.text.chunk import chunk_text
-from autopodcast.audio.verified import synthesize_verified, VerifiedChunk
+from autopodcast.audio.verified import synthesize_verified, synthesize_length_checked, VerifiedChunk
 from autopodcast.audio.stitch import stitch, peak_normalize
 from autopodcast.tts.base import TTSBackend, TTSRequest
 
@@ -56,17 +56,19 @@ def synthesize_transcript(
                     max_attempts=max_attempts, base_seed=seed,
                 )
             else:
-                # 不在迴圈內 ASR：只生一次，靠 backend retry_badcase 守品質
-                res = backend.synthesize(TTSRequest(
-                    text=chunk, ref_wav_path=ref_wav, ref_text=ref_text, seed=seed))
-                vc = VerifiedChunk(text=chunk, audio=res.audio, sample_rate=res.sample_rate,
-                                   cer=-1.0, len_ratio=-1.0, attempts=1, accepted=True, asr_text="")
+                # 不在迴圈內 ASR：用純長度守門（字/秒）重生，抓掉字/過度生成，快
+                vc = synthesize_length_checked(
+                    chunk, backend, ref_wav, ref_text,
+                    max_attempts=max_attempts, base_seed=seed)
             dur = len(vc.audio) / vc.sample_rate
             clips.append((vc.audio, vc.sample_rate))
             units.append((seg.role, chunk, dur))
             results.append(vc)
             mark = "✅" if vc.accepted else "⚠️"
-            extra = "" if transcribe_fn is None else f"cer={vc.cer:.2f} len={vc.len_ratio:.2f} try={vc.attempts} "
+            if transcribe_fn is not None:
+                extra = f"cer={vc.cer:.2f} len={vc.len_ratio:.2f} try={vc.attempts} "
+            else:
+                extra = f"cps={vc.len_ratio:.1f} try={vc.attempts} "
             log(f"    {mark} [{seg.role}] {extra}({dur:.1f}s) :: {chunk[:24]}")
 
     audio, sr = stitch(clips, crossfade_s=crossfade)

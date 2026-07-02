@@ -8,7 +8,7 @@ def test_load_tech_invest_show():
     assert ctx.show["hosts"][0]["id"] == "tony"
     assert "NVIDIA" in ctx.soul
     assert "投資" in ctx.theme
-    assert ctx.pronunciations["NVIDIA"] == "輝達"
+    assert isinstance(ctx.pronunciations, dict)   # 目前留空（讓雙語模型唸原生英文）
     # network 共用設定
     assert ctx.network["tts"]["model_id"]
     assert ctx.network["llm"]["default_model"].startswith("us/aws/anthropic")

@@ -131,24 +131,30 @@ def main() -> int:
     # 7) TTS（逐句 ASR 自癒）
     tts_cfg = ctx.network.get("tts", {})
     log(f"⑦ TTS：{tts_cfg.get('model_id')}（ASR 閘 {tts_cfg.get('asr_model')}）逐句合成…")
+    verify = tts_cfg.get("verify", False)
+    asr_model = tts_cfg.get("asr_model", "large-v3")
     backend = VoxCPMBackend(
         model_id=tts_cfg.get("model_id", "openbmb/VoxCPM-0.5B"),
         default_timesteps=tts_cfg.get("inference_timesteps", 30),
         default_cfg=tts_cfg.get("cfg_value", 2.0),
         normalize=tts_cfg.get("normalize", False),
-        retry_badcase=False,   # 快速生成；品質由常駐 ASR worker 逐句驗證挑選
+        # 快路徑：retry_badcase=True 於生成時就限制音檔長度（防過度生成拖慢），不在迴圈內 ASR
+        retry_badcase=tts_cfg.get("retry_badcase", True),
     )
-    asr_model = tts_cfg.get("asr_model", "large-v3")
-    verify_model = tts_cfg.get("asr_verify_model", "medium")
-    # 逐句 ASR 驗證：常駐 worker（whisper 只載一次、獨立進程避 libav 衝突）
-    from autopodcast.audio.asr_worker import AsrWorker
-    log(f"   啟動 ASR 驗證 worker（{verify_model}）…")
-    worker = AsrWorker(model_size=verify_model)
-    try:
+    if verify:
+        verify_model = tts_cfg.get("asr_verify_model", "medium")
+        from autopodcast.audio.asr_worker import AsrWorker
+        log(f"   啟動 ASR 驗證 worker（{verify_model}）…")
+        worker = AsrWorker(model_size=verify_model)
+        try:
+            audio, sr, units, results = synthesize_transcript(
+                ctx, backend, transcript.segments, worker.transcribe, log=log)
+        finally:
+            worker.close()
+    else:
+        log("   快路徑：retry_badcase 限長 + 不迴圈內 ASR（最終整段 QC）")
         audio, sr, units, results = synthesize_transcript(
-            ctx, backend, transcript.segments, worker.transcribe, log=log)
-    finally:
-        worker.close()
+            ctx, backend, transcript.segments, None, log=log)
 
     # 8) 存 wav + 編 mp3
     wav_path = ep_dir / "episode.wav"

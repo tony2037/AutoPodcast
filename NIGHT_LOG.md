@@ -30,3 +30,10 @@ Tony 授權整晚無限 token 自主完成：one-liner → 各 agent 執行 → 
 - **崩潰根因**：VoxCPM 用 torchaudio、faster-whisper 用 PyAV，兩份 libav 在同進程衝突 → 靜默崩潰。**解法：ASR 跑獨立子進程**（`transcribe_isolated`/`asr_cli`）。
 - **retry_badcase 打轉根因**：`normalize=True` 把「154%」展開成「百分之一百五十四」，音檔比源字數長 → `audio_text_ratio` 假性 badcase → 無限重試。**解法：自己用 wetext 先展開數字（`normalize_codeswitch(expand_nums=True)`），模型 `normalize=False`**，文字與語音對齊，retry_badcase 不再誤判。
 - 定案 TTS 組合：**0.5B + ts30 + retry_badcase=True + 模型 normalize=False + wetext 展開 + medium chunk(≤45) + crossfade 拼接 + peak −1dB**；audio_qc 用隔離 ASR 出 CER 報告（best-effort）。
+- 快路徑（verify=false）：retry_badcase 限長 + 不迴圈內 ASR，~30–45s/chunk，整集 ~20–30 分可跑完。
+
+### 已知待修（早上一起迭代）
+1. **wetext 輸出簡體**（2026→「两千零二十六」）：對 zh-TW 不對，且年份當基數唸很怪。修法：wetext 後接 opencc 簡→繁；年份特別處理（2026→二〇二六）。
+2. **少數含數字+英文的 chunk 被壓成 0.5s（掉字）**：retry_badcase 湊不到比例就接受爛短片。修法：對 under-gen（len 太短）也重生；或回到 verify 路徑用 ASR 長度比重生。
+3. **2B 不可行**（本機記憶體太重被中止）。要更高品質：租 CUDA GPU 跑 2B，或接雲端 TTS（Fish Audio/MiniMax）——TTS 已在 `TTSBackend` 介面後，加一個 backend 即可。
+- 結論：0.5B 本機能產「完整、大致可懂、你的聲音」的節目，但咬字非完美；上面三修可顯著改善。

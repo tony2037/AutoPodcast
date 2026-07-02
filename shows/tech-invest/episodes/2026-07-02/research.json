@@ -1,41 +1,42 @@
 {
-  "topic_title": "HBM 從救世主變風險：記憶體這次可能才是 AI 循環的關鍵變數",
-  "hook": "通用 DRAM 的利潤率居然反超了 HBM——這在半年前根本不可想像，而它可能是 AI 資本支出退燒的第一個訊號。",
-  "summary": "NVIDIA Q1 FY2027 資料中心營收 752 億美元、年增 92%，AI 基建看似無敵。但供應鏈另一端出現裂縫：SK hynix 傳放緩 HBM4、NVIDIA Rubin 傳砍產能，美光單日暴跌 13%。記憶體從 AI 最大受惠者，正變成整個循環最敏感的壓力測試點。",
+  "topic_title": "AI 四巨頭 6000 億美元資本支出軍備競賽：錢往哪流，誰跟著吃肉",
+  "hook": "四家公司今年要砸超過 6000 億美元蓋 AI 基建——這金額比大多數國家的年度預算還高，而 NVIDIA 單季就靠這個吃到 816 億營收。",
+  "summary": "2026 年 Google、Microsoft、Meta、Amazon 四大 CSP 的 AI 資本支出合計上看 6000 億美元，加上甲骨文，北美 CSP 資本支出年增 61% 到 3851 億美元。這筆錢正從 GPU 一路往下游擴散：HBM、CoWoS 先進封裝、液冷散熱、電力設備。重點不只是買晶片，而是整個資料中心進入「國家級基建」等級的軍備競賽。",
   "points": [
     {
-      "claim": "NVIDIA 依然在燒錢派對的正中央",
-      "detail": "FY2027 Q1 單季營收創紀錄 816 億美元、年增 85%，其中資料中心 752 億美元、年增 92%。同時宣布 800 億美元庫藏股，季度股息從 0.01 美元暴漲到 0.25 美元（24 倍）。",
+      "claim": "NVIDIA 最新一季營收再創紀錄，需求還在加速",
+      "detail": "截至 2026/4/26 的 Q1 營收 816 億美元，季增 20%、年增 85%；前一季 Q4（截至 1/25）為 681 億美元，年增 73%。年增率從 73% 拉到 85%，代表 CSP 採購不但沒放緩，還在加速。",
       "source_url": "https://investor.nvidia.com/financial-info/financial-reports/default.aspx"
     },
     {
-      "claim": "雲端四巨頭的 CapEx 已進入「國家級基建」規模",
-      "detail": "2026 年 Google、Microsoft、Meta、Amazon 的 AI 相關資本支出預估超過 6,000 億美元；有分析稱大型雲端業者 CapEx 計畫接近 7,000 億美元。這是 NVIDIA 需求的直接來源，也是最該盯的先行指標。",
+      "claim": "AI 四巨頭 2026 資本支出超過 6000 億美元",
+      "detail": "Google、Microsoft、Meta、Amazon 四家 2026 年 AI 相關 CapEx 預估合計超過 6000 億美元。科技巨頭正從市場偏好的「輕資產」模式，轉向重資產、蓋廠買地建電網的路線。",
       "source_url": "https://havingchien.substack.com/p/ai-613"
     },
     {
-      "claim": "供應鏈出現第一道裂縫：HBM 開始鬆動",
-      "detail": "2026 年 6 月傳 NVIDIA Rubin 砍產能、SK hynix 放緩 HBM4，美股盤中美光單日跌 13%、西部數據跌 8.4%。更關鍵的是通用 DRAM 利潤率反超 HBM，促使 SK hynix 重新配置產能。",
-      "source_url": "https://www.moomoo.com/news/post/71915038/memory-stocks-plunge-korean-media-nvidia-s-rubin-expected-to"
+      "claim": "北美 CSP 加甲骨文資本支出年增 61%，2027 續增",
+      "detail": "北美 4 大 CSP + 甲骨文 2026 資本支出成長 61% 至 3851 億美元，2027 年再成長 18% 到 4539 億美元。這些業者主力仍採購 NVIDIA，但同時自研 ASIC 分散風險。",
+      "source_url": "https://www.esunsec.com.tw/article/post/478"
     },
     {
-      "claim": "高盛示警記憶體三大風險，市場開始問「AI 何時真正賺錢」",
-      "detail": "2026 年 6 月高盛對記憶體發出三大風險警告；同時 OpenAI 為對抗 Anthropic 調降部分模型服務價格，讓投資人質疑 AI 產業獲利穩定性，衝擊對基建投資的信心。",
-      "source_url": "https://news.ebc.net.tw/news/business/558922"
+      "claim": "錢從 GPU 往下游擴散：HBM、CoWoS、液冷、電力",
+      "detail": "NVIDIA Rubin Ultra 大幅提升單 GPU HBM 容量，加上 Google TPU 等 ASIC 需求，撐起 HBM 高檔需求，2027 合約價談判膠著、漲價與需求同步走強。台廠受惠鏈涵蓋日月光（先進封裝 LEAP 部門 2026 營收上看 35 億美元）、力成、超豐、頎邦等後段封測。",
+      "source_url": "https://www.trendforce.com.tw/research/download/RP260609UA"
     },
     {
-      "claim": "記憶體漲價正外溢，反噬消費電子",
-      "detail": "AI 資料中心把 HBM 需求推升（有報導稱 HBM 需求年增約 210%），排擠一般記憶體產能，導致 2026 年記憶體價格飆漲，開始威脅消費性電子需求。SK hynix 市值一度超越三星、成南韓最有價值公司。",
-      "source_url": "https://crosswisenews.com/memory-price-surge-ai-data-centers-consumer-electronics-2026/"
+      "claim": "電力成為下一個瓶頸，也是新受惠鏈",
+      "detail": "高盛估未來十年歐洲電力需求因資料中心擴張增加 4–5 成，輸配電支出需近 8000 億歐元、太陽能與風電投資需近 8500 億歐元。AI 算力的真正天花板正從晶片轉向電力與電網。",
+      "source_url": "https://e-info.org.tw/node/240066"
     }
   ],
   "sources": [
     "https://investor.nvidia.com/financial-info/financial-reports/default.aspx",
-    "https://www.blocktempo.com/nvidia-q1-fy2027-earnings-revenue-81b-dividend-hike/",
+    "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
     "https://havingchien.substack.com/p/ai-613",
-    "https://www.moomoo.com/news/post/71915038/memory-stocks-plunge-korean-media-nvidia-s-rubin-expected-to",
-    "https://news.ebc.net.tw/news/business/558922",
-    "https://crosswisenews.com/memory-price-surge-ai-data-centers-consumer-electronics-2026/",
-    "https://money.udn.com/money/story/5599/9391537"
+    "https://www.esunsec.com.tw/article/post/478",
+    "https://www.trendforce.com.tw/research/download/RP260609UA",
+    "https://e-info.org.tw/node/240066",
+    "https://vocus.cc/article/699fb9b2fd8978000117623d",
+    "https://grenade.tw/blog/ai-concept-stocks-2026/"
   ]
 }
