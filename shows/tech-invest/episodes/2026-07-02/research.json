@@ -1,42 +1,41 @@
 {
-  "topic_title": "四大雲端巨頭今年砸 7,250 億美元蓋資料中心，這波 AI 資本支出正在改寫誰賺錢",
-  "hook": "四家公司今年花在蓋資料中心的錢，比阿波羅登月計畫還貴——而且他們是借錢去花的。",
-  "summary": "Amazon、Microsoft、Google、Meta 四大 CSP 今年資本支出估達 7,250 億美元，年增近 80%。這筆天量開支一路灌進 NVIDIA、HBM 記憶體與供應鏈，讓 NVIDIA 單季營收衝上 816 億美元；但同時也讓現金滿溢的科技巨頭開始舉債，把整個 AI 板塊暴露在利率風險下。錢從哪來、流到誰口袋、風險在哪，是這集要拆的三件事。",
+  "topic_title": "NVIDIA 把季度股息暴力調漲 24 倍：一個「不缺錢」的公司在跟你說什麼？",
+  "hook": "NVIDIA 單季賺 816 億美元，其中資料中心一個部門就 752 億——但真正藏訊息的，是它把季度股息一口氣調高 24 倍。",
+  "summary": "NVIDIA 最新一季營收 816 億美元、年增 85%，資料中心佔 752 億、年增 92%。同時宣布 800 億美元庫藏股加碼，並把季度股息從 0.01 調到 0.25 美元。這不是普通的財報好看，而是一個公司用現金分配動作，告訴市場它對 AI 資本支出週期的信心，以及這波錢往供應鏈的哪些環節流。",
   "points": [
     {
-      "claim": "四大 CSP 今年資本支出估 7,250 億美元，年增近 80%",
-      "detail": "亞馬遜、微軟、谷歌、Meta 今年合計資本支出預估 7,250 億美元，較去年紀錄激增將近 80%；記憶體晶片等零件成本上漲加上擴建資料中心是主因。若把範圍拉大到整體科技資本支出，華爾街預期今年逼近 9,200 億美元。",
-      "source_url": "https://www.ctee.com.tw/news/20260430702383-430701"
-    },
-    {
-      "claim": "這筆錢直接灌進 NVIDIA，Q1 營收 816 億美元創紀錄",
-      "detail": "NVIDIA 2027 財年 Q1（截至 2026/4/26）營收 81.6 億…816.15 億美元，季增 20%、年增 85%。資料中心是成長主力。公司同時宣布 800 億美元庫藏股，並把季度股息調高至 0.25 美元。",
+      "claim": "NVIDIA 單季營收與資料中心雙雙創紀錄",
+      "detail": "FY2027 Q1 營收 816 億美元、年增 85%；資料中心營收 752 億美元、年增 92%，等於超過九成的錢來自 AI 資料中心這一塊。",
       "source_url": "https://investor.nvidia.com/financial-info/financial-reports/default.aspx"
     },
     {
-      "claim": "資料中心資本支出已連續八季雙位數成長",
-      "detail": "Dell'Oro Group 報告顯示，2025 年 Q3 全球資料中心資本支出年增 59%，是連續第八季兩位數增長，代表這不是一次性拉貨，而是長期投資週期。",
-      "source_url": "https://www.edgen.tech/zh-tw/news/post/big-techs-ai-push-fuels-59-rise-in-data-center-capex"
+      "claim": "股息暴漲 24 倍加 800 億庫藏股，是現金太多的訊號",
+      "detail": "季度股息從每股 0.01 美元調到 0.25 美元（約 24 倍），同時宣布 800 億美元額外庫藏股授權。對成長股來說配息本來就少，這動作代表現金流已經多到花不完。",
+      "source_url": "https://www.blocktempo.com/nvidia-q1-fy2027-earnings-revenue-81b-dividend-hike/"
     },
     {
-      "claim": "HBM 記憶體是這波供應鏈的隱形贏家，SK Hynix 市值超越三星",
-      "detail": "三星與 SK Hynix 合計掌握約 70% DRAM、80% HBM 市場份額；HBM 需求推動下 SK Hynix 市值一度超越三星成南韓最有價值公司。UBS 甚至預期產能轉向 HBM 會讓傳統 DRAM 供給持續緊縮、價格走高。",
-      "source_url": "https://www.threads.com/@sung.kim.mw/post/DaBCH1xlNjf/micron-samsung-and-sk-hynix-are-making-real-money-but-this-is-worrisome/"
+      "claim": "這波成長由 hyperscaler 資本支出撐起，且還在加速",
+      "detail": "北美四大 CSP 加甲骨文今年資本支出預估成長 61% 至 3,851 億美元，2026 年再成長 18% 至 4,539 億美元；主力採購仍是 NVIDIA AI 晶片，但同時也在發展自研 ASIC。",
+      "source_url": "https://www.esunsec.com.tw/article/post/478"
     },
     {
-      "claim": "真正的風險不是 AI 泡沫，而是利率",
-      "detail": "過去現金滿溢的科技巨頭為了衝資本支出開始大舉舉債，讓科技股前所未有地暴露在利率風險下。一旦融資成本上升或算力需求放緩，這種靠借錢撐起的資本開支週期會最先反轉。",
-      "source_url": "https://cmnews.com.tw/article/cmoneyairesearcher-6973a9df-6cb0-11f1-b1b5-23d35bfb4fd6"
+      "claim": "錢真正落地的是台廠供應鏈：HBM、先進封裝、ABF、散熱",
+      "detail": "資策會 MIC 指出先進製程、HBM、先進封裝、關鍵材料與高階基板優先承接 AI 需求；SEMI 報告 2025 全球半導體材料市場達 732 億美元、年增 6.8% 創新高。這些是賣鏟子的環節。",
+      "source_url": "https://www.eettaiwan.com/20260615nt21-mic-taiwan-semiconductor-memory-industry-trends-2026-hbm4-mram/"
+    },
+    {
+      "claim": "資料中心是吃電與吃資本的怪獸，隱藏兩個風險",
+      "detail": "巨頭把資料中心建設透過 SPV、Neocloud 移出資產負債表加槓桿；同時 AI 資料中心電力需求龐大，電力供給成為外部制約。財報越漂亮，越要看電路哪裡快燒起來。",
+      "source_url": "https://www.facebook.com/marketbeatcom/posts/msft-is-committing-billions-nvda-is-locking-up-cloud-capacity-through-2032-and-m/1436741038486699/"
     }
   ],
   "sources": [
-    "https://www.ctee.com.tw/news/20260430702383-430701",
     "https://investor.nvidia.com/financial-info/financial-reports/default.aspx",
     "https://www.blocktempo.com/nvidia-q1-fy2027-earnings-revenue-81b-dividend-hike/",
-    "https://www.edgen.tech/zh-tw/news/post/big-techs-ai-push-fuels-59-rise-in-data-center-capex",
-    "https://technews.tw/2026/02/09/big-techs-ai-push-is-costing-a-lot-more-than-the-moon-landing/",
-    "https://cmnews.com.tw/article/cmoneyairesearcher-6973a9df-6cb0-11f1-b1b5-23d35bfb4fd6",
-    "https://www.threads.com/@sung.kim.mw/post/DaBCH1xlNjf/micron-samsung-and-sk-hynix-are-making-real-money-but-this-is-worrisome/",
-    "https://www.moomoo.com/news/post/62593980/ubs-group-forecasts-micron-s-traditional-memory-ddr-gross-margin"
+    "https://www.esunsec.com.tw/article/post/478",
+    "https://www.eettaiwan.com/20260615nt21-mic-taiwan-semiconductor-memory-industry-trends-2026-hbm4-mram/",
+    "https://www.storm.mg/article/11131023",
+    "https://www.businessweekly.com.tw/business/blog/3021647",
+    "https://www.facebook.com/marketbeatcom/posts/msft-is-committing-billions-nvda-is-locking-up-cloud-capacity-through-2032-and-m/1436741038486699/"
   ]
 }
