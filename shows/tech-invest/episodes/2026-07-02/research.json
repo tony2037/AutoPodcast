@@ -1,42 +1,42 @@
 {
-  "topic_title": "AI 四巨頭 6000 億美元資本支出軍備競賽：錢最後流去哪裡？",
-  "hook": "先講數字：2026 年 Google、Microsoft、Meta、Amazon 四家的 AI 資本支出加起來超過 6000 億美元——這已經不是科技新聞，是國家級基建等級的錢。",
-  "summary": "雲端巨頭的 CapEx 正在暴衝，市場焦點常只看 NVIDIA，但這波錢會沿著供應鏈往下滲透：HBM、先進封裝、關鍵材料，甚至電力與電網。這集拆解錢的流向，看誰是真受惠、誰只是被市場提前反映。",
+  "topic_title": "NVIDIA 花 200 億美元買 Groq，AI 記憶體從 HBM 獨大變成「HBM＋SRAM」雙軌",
+  "hook": "NVIDIA 財報一季 816 億美元、年增 85%，但真正有意思的不是這數字——是它花 200 億美元買了一家做 SRAM 推理晶片的公司，等於自己承認：訓練跟推理，該用不一樣的記憶體。",
+  "summary": "2025 年底 AI 運算架構出現分水嶺：NVIDIA 於 12 月 24 日斥資約 200 億美元取得 Groq 技術授權並整合團隊，確立「訓練用 HBM、推理用 SRAM」的雙軌路線。在 HBM3E 報價高、DDR5 受擠壓暴漲的背景下，低延遲的 SRAM 成為 2026 年 AI 推理的關鍵規格，牽動整條台廠先進封裝與記憶體供應鏈。",
   "points": [
     {
-      "claim": "AI 四巨頭 2026 年資本支出預估超過 6000 億美元",
-      "detail": "Google、Microsoft、Meta、Amazon 四家 2026 年 AI 相關 CapEx 合計預估超過 6000 億美元；若把北美 4 大 CSP 加甲骨文算進來，資本支出今年成長 61% 至 3851 億美元，2026 年再成長 18% 至 4539 億美元。這代表科技公司正從輕資產轉向重資產模式。",
-      "source_url": "https://havingchien.substack.com/p/ai-613"
+      "claim": "NVIDIA 業績仍在噴，資本支出不是泡沫的唯一解讀",
+      "detail": "NVIDIA 2026 財年 Q1（截至 2026/4/26）營收創紀錄 816 億美元，季增 20%、年增 85%；前一季 Q4 為 681 億美元，季增 20%、年增 73%。動能沒斷，但市場開始擔心下游資本支出的天花板。",
+      "source_url": "https://investor.nvidia.com/financial-info/financial-reports/default.aspx"
     },
     {
-      "claim": "NVIDIA 最新一季營收 816 億美元、年增暴衝",
-      "detail": "NVIDIA FY2027 Q1（截至 2026 年 4 月 26 日）營收創紀錄 816 億美元，季增 20%；FY2026 Q4 為 681 億美元。市場焦點是這波 CapEx 的第一站——但真正的護城河是 CUDA 生態、軟硬整合與整機架構，不只是晶片性能。",
-      "source_url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2027"
+      "claim": "NVIDIA 200 億美元押注 SRAM，等於幫推理市場定調",
+      "detail": "2025/12/24 NVIDIA 斥資約 200 億美元取得 Groq 技術授權並整合核心團隊，正式確立「訓練/推理分流」的雙軌技術路徑。SRAM 以低延遲存取成為 2026 年 AI 推理優化的核心規格。",
+      "source_url": "https://www.sinotrade.com.tw/richclub/industry/2026-AI-記憶體新戰局-SRAM-異軍突起與-HBM-雙雄並立-台廠供應鏈解析-產業熱話-6951f732cfa1251682968c6c"
     },
     {
-      "claim": "錢的第二站：HBM、先進封裝、關鍵材料吃到最多",
-      "detail": "資策會 MIC 指出 AI 需求會讓供應鏈資源向先進製程、HBM、先進封裝、關鍵材料與高階基板集中，往高毛利、高門檻靠攏。SEMI 數據：2025 全球半導體材料市場年增 6.8% 達 732 億美元創新高。日月光 LEAP 先進封裝部門 2026 年營收上看 35 億美元。",
-      "source_url": "https://www.eettaiwan.com/20260615nt21-mic-taiwan-semiconductor-memory-industry-trends-2026-hbm4-mram/"
+      "claim": "HBM 這邊沒有降溫，Micron、Hynix 拼量產搶老大",
+      "detail": "Micron 與 Hynix 計畫於 2025 年底啟動 HBM 大規模量產，Micron 目標搶下 HBM 全球第一、資本開支遠超市場共識，預計 2025 年底產能至少超過三星。HBM 封裝技術難度高，Yamaha、Towa 等封裝設備商受惠，封裝材料一度供應短缺。",
+      "source_url": "https://hao.cnyes.com/post/175169"
     },
     {
-      "claim": "錢的第三站也是最被低估的：電力與電網",
-      "detail": "高盛估未來十年歐洲電力需求因資料中心快速擴張可能增加 4–5 成，輸配電支出還需近 8000 億歐元（約新台幣 28 兆），太陽能與風電投資需近 8500 億歐元（約新台幣 30 兆）。算力再強也要餵電，電力設備與電網是延遲受惠的隱形贏家。",
-      "source_url": "https://e-info.org.tw/node/240066"
+      "claim": "台廠先進封裝直接吃到 AI 資本支出",
+      "detail": "CoWoS 相關設備占半導體設備營收約 80%～90%；弘塑為 CoWoS／SoIC 先進封裝濕製程設備關鍵供應商，設備營收占比已升至約 65%，直接受台積電擴產與 HBM 供應鏈升級帶動。",
+      "source_url": "https://statementdog.com/tags/1467"
     },
     {
-      "claim": "投資判斷該看的三件事：CapEx、擴建速度、供不應求訊號",
-      "detail": "判斷 AI 基建還有沒有延伸空間，重點放在雲端業者資本開支、資料中心擴建速度、電力與零組件是否供不應求。股價常先漲後震盪，因為市場提前反映預期；真正該追的是訂單與營收轉化能力，而非題材。",
-      "source_url": "https://readmo.cmoney.tw/article/e44a7e07-1b96-4b07-aec9-4e6e2f5bb466"
+      "claim": "雲端巨頭資本支出續衝，但開始講究「精準佈局」",
+      "detail": "亞馬遜規劃 2026 年資本支出高達約 2000 億美元，主要投向 AWS 資料中心與 AI；同時亞馬遜與微軟被傳放緩部分資料中心擴張，AWS 仍宣布在喬治亞州投資至少 110 億美元建新資料中心，顯示是電力與選點考量下的節奏調整而非退縮。",
+      "source_url": "https://fingerdaily.com/60002/"
     }
   ],
   "sources": [
-    "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2027",
-    "https://havingchien.substack.com/p/ai-613",
-    "https://www.esunsec.com.tw/article/post/478",
-    "https://www.eettaiwan.com/20260615nt21-mic-taiwan-semiconductor-memory-industry-trends-2026-hbm4-mram/",
-    "https://www.storm.mg/article/11131023",
-    "https://e-info.org.tw/node/240066",
-    "https://readmo.cmoney.tw/article/e44a7e07-1b96-4b07-aec9-4e6e2f5bb466",
-    "https://vocus.cc/article/699fb9b2fd8978000117623d"
+    "https://investor.nvidia.com/financial-info/financial-reports/default.aspx",
+    "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
+    "https://www.sinotrade.com.tw/richclub/industry/2026-AI-記憶體新戰局-SRAM-異軍突起與-HBM-雙雄並立-台廠供應鏈解析-產業熱話-6951f732cfa1251682968c6c",
+    "https://hao.cnyes.com/post/175169",
+    "https://statementdog.com/tags/1467",
+    "https://fingerdaily.com/60002/",
+    "https://vocus.cc/article/680898e6fd897800012c7a62",
+    "https://school.gugu.fund/blog/concept-stocks/4434680626"
   ]
 }

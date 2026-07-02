@@ -1,78 +1,76 @@
 ════ AutoPodcast :: 科技與錢 :: 2026-07-02 ════
 ① research：上網蒐集素材（DuckDuckGo）…
-   取得素材 4543 字
+   取得素材 4319 字
 ① research：選題 + 整理…
-   選題：AI 四巨頭 6000 億美元資本支出軍備競賽：錢最後流去哪裡？
-   鉤子：先講數字：2026 年 Google、Microsoft、Meta、Amazon 四家的 AI 資本支出加起來超過 6000 億美元——這已經不是科技新聞，是國家級基建等級的錢。
+   選題：NVIDIA 花 200 億美元買 Groq，AI 記憶體從 HBM 獨大變成「HBM＋SRAM」雙軌
+   鉤子：NVIDIA 財報一季 816 億美元、年增 85%，但真正有意思的不是這數字——是它花 200 億美元買了一家做 SRAM 推理晶片的公司，等於自己承認：訓練跟推理，該用不一樣的記憶體。
 ② factcheck：查核…
-   safe_to_use=True notes=5
+   safe_to_use=False notes=8
 ③ outline：編排段落…
    段落數=8
 ④ script：寫逐字稿…
-   工作標題：AI 6000 億美元軍備競賽：這筆錢最後流去哪？  段數=8
+   工作標題：AI 記憶體要分家？聊聊 HBM 與 SRAM 的雙軌傳聞  段數=8
 ⑤ quality_gate：檢查…
    ✅ 通過
 ⑥ human gate：--auto-approve 自動核准。
 ⑦ TTS：openbmb/VoxCPM-0.5B（ASR 閘 large-v3）逐句合成…
    快路徑：retry_badcase 限長 + 不迴圈內 ASR（最終整段 QC）
-    ✅ [cold_open] cps=6.5 try=1 (6.6s) :: 歡迎回來。先講數字：有分析預估，兩千零二十六 年
-    ✅ [cold_open] cps=8.3 try=1 (4.8s) :: Meta、Amazon 這四家的 AI 資本支出
-    ✅ [cold_open] cps=5.2 try=1 (7.5s) :: 這數字我先標清楚，是預估、來源是一份個人分析，不
-    ✅ [cold_open] cps=3.4 try=1 (8.6s) :: 但講白了，這已經不是科技新聞的規模，是國家級基建
-    ✅ [cold_open] cps=6.5 try=1 (6.7s) :: 這集我不聊 NVIDIA 股價漲跌，我要拆的是—
-    ✅ [chit_chat] cps=4.1 try=1 (8.7s) :: 說真的，最近大家眼睛都盯著 NVIDIA，好像整
-    ✅ [chit_chat] cps=6.1 try=1 (6.9s) :: 但我這個工程師的職業病是——看到一大筆錢，我會忍
-    ✅ [chit_chat] cps=6.1 try=1 (2.8s) :: 錢進來只是第一站，後面還有好幾站。
-    ✅ [chit_chat] cps=6.1 try=1 (5.3s) :: 所以今天主軸很單純：我們沿著供應鏈，一站一站把錢
-    ✅ [main] cps=5.0 try=1 (7.0s) :: 先講規模。有一份分析指出，如果把北美四大 CSP
-    ✅ [main] cps=6.2 try=1 (5.0s) :: 資本支出今年成長 百分之六十一、到 三千八百五十
-    ✅ [main] cps=6.0 try=1 (4.8s) :: 兩千零二十六 年再增 百分之十八、到 四千五百三
-    ✅ [main] cps=5.5 try=1 (3.8s) :: 這些都是預估數字，我先標明來源是外部分析。
-    ✅ [main] cps=5.0 try=1 (8.5s) :: 重點是趨勢：科技巨頭正從輕資產轉成重資產，開始像
-    ✅ [main] cps=8.2 try=1 (4.2s) :: 第一站是 NVIDIA，最新一季營收據報導來到 
-    ✅ [main] cps=6.8 try=1 (5.3s) :: 季增約 百分之二十——不過這是接近 兩千零二十六
-    ✅ [main] cps=6.6 try=1 (6.6s) :: 我提醒一下這數字要以官方 newsroom 為準
-    ✅ [main] cps=5.7 try=1 (6.0s) :: 不是單顆晶片有多快，是 CUDA 生態加上整機架
-    ✅ [main] cps=5.2 try=1 (8.2s) :: 第二站，是 HBM、先進封裝、關鍵材料。資策會 
-    ✅ [main] cps=4.6 try=1 (1.5s) :: 高門檻集中；。
-    ✅ [main] cps=6.0 try=1 (7.1s) :: SEMI 數據顯示 兩千零二十五 年半導體材料市
-    ✅ [main] cps=6.0 try=1 (6.7s) :: 日月光先進封裝部門 兩千零二十六 年營收上看 三
-    ✅ [main] cps=5.6 try=1 (4.6s) :: 尤其 兩千零二十六 的部分是財測預估，請當成方向
-    ✅ [main] cps=5.5 try=1 (3.8s) :: 第三站，也是我覺得最被低估的：電力跟電網。
-    ✅ [main] cps=5.6 try=1 (7.7s) :: 高盛估未來十年歐洲電力需求因資料中心可能增加四到
-    ✅ [main] cps=4.9 try=1 (8.3s) :: 算力再強也要餵電，這一站是延遲受惠的隱形玩家。這
-    ✅ [investment] cps=4.5 try=1 (3.1s) :: 從投資角度沿著供應鏈拆一次。
-    ✅ [investment] cps=6.9 try=1 (6.4s) :: 第一站 NVIDIA，機會最明顯，但問題是——已
-    ✅ [investment] cps=5.0 try=1 (9.0s) :: 第二站 HBM、先進封裝、關鍵材料，因為高門檻、
-    ✅ [investment] cps=5.4 try=1 (6.2s) :: 第三站電力設備跟電網，是那種現在沒人尖叫、但錢遲
-    ✅ [investment] cps=5.2 try=1 (8.3s) :: 我要提醒一個模式：股價常常先漲、再震盪，因為市場
-    ✅ [investment] cps=5.8 try=1 (3.8s) :: 以上引用的數字，來源都在，記得自己回去查證。
-    ✅ [opinion] cps=5.6 try=1 (3.0s) :: 接下來是我個人看法，不是投資建議。
-    ✅ [opinion] cps=6.2 try=1 (5.8s) :: 我自己的判斷是：真正該追的，是訂單能不能轉成營收
-    ✅ [opinion] cps=5.2 try=1 (8.8s) :: 要判斷這波基建還有沒有空間，我只看三件事——第一
-    ✅ [opinion] cps=5.3 try=1 (6.4s) :: 第二，資料中心的擴建速度；第三，電力跟關鍵零組件
-    ✅ [opinion] cps=5.3 try=1 (6.4s) :: 這三件同時亮綠燈，這局就還沒完。再次強調，這是我
-    ✅ [qa] cps=3.9 try=1 (6.7s) :: 來回答兩個假想提問。第一個：『六千 億會不會是泡
-    ✅ [qa] cps=5.8 try=1 (3.6s) :: 』我的答案是——關鍵看訂單能不能轉成營收。
-    ✅ [qa] cps=4.0 try=1 (11.3s) :: 如果錢砸下去、算力租得出去、有人付費，那就是實需
-    ✅ [qa] cps=5.3 try=1 (7.2s) :: 分清楚題材跟真實需求，這是重點。第二個：『散戶怎
-    ✅ [qa] cps=5.0 try=1 (7.9s) :: 電力設備跟電網是延遲受惠，聽起來很香，但我要老實
-    ✅ [qa] cps=4.5 try=1 (5.1s) :: 不是幾季就見效。這段也是個人看法，非投資建議。
-    ✅ [ad_slot] cps=6.3 try=1 (6.5s) :: 插一句自我推廣。如果你喜歡這種從工程師視角、把一
-    ✅ [ad_slot] cps=6.3 try=1 (5.0s) :: 拜託幫我按個訂閱，也把這集分享給身邊那個天天在看
-    ✅ [ad_slot] cps=6.4 try=1 (2.6s) :: 你的訂閱，就是我繼續拆下去的動力。
-    ✅ [outro] cps=5.4 try=1 (7.4s) :: 快速總結：這筆錢從 NVIDIA 出發，一路流到
-    ✅ [outro] cps=4.7 try=1 (6.4s) :: 最後落到電力跟電網。別只盯著第一站，真正有意思的
-    ✅ [outro] cps=5.3 try=1 (4.7s) :: 以上為資訊與個人觀點分享，非投資建議。我們下集見
-⑧ 音檔：episode.mp3  長度 291.9s
+    ✅ [cold_open] cps=6.5 try=1 (5.1s) :: 歡迎回來，我是 Tony。今天一開場先講個大家最
+    ✅ [cold_open] cps=5.2 try=1 (8.4s) :: 網路上流傳一個說法，說 NVIDIA 一季狂賺八
+    ✅ [cold_open] cps=5.2 try=1 (8.2s) :: 但先講清楚，這個數字我查證下來對不上官方財報，比
+    ✅ [cold_open] cps=2.6 try=1 (3.5s) :: 今天真正想聊的，。
+    ✅ [cold_open] cps=6.4 try=1 (7.2s) :: 是最近一個更有意思的傳聞——有人說 NVIDIA
+    ✅ [cold_open] cps=6.1 try=1 (6.6s) :: 晶片的公司 Groq。這個併購我也要先蓋章：查無
+    ✅ [cold_open] cps=5.6 try=1 (6.4s) :: 但傳言背後那個技術問題是真的——訓練跟推理，到底
+    ✅ [cold_open] cps=7.3 try=1 (5.4s) :: 這集就聊 AI 記憶體會不會從 HBM 獨大，走
+    ✅ [chit_chat] cps=3.7 try=1 (8.2s) :: 最近大家盯著財報數字看到眼睛脫窗，多一億少一億都
+    ✅ [chit_chat] cps=5.8 try=1 (6.1s) :: 我這種工程師的職業病比較怪——不看最亮的那盞燈，
+    ✅ [chit_chat] cps=6.1 try=1 (4.4s) :: 財報漂不漂亮我沒那麼在意，我想知道的是：架構要變
+    ✅ [chit_chat] cps=6.2 try=1 (4.0s) :: 而這次大家在傳的，正好就是記憶體走到一個分岔路口
+    ✅ [chit_chat] cps=4.7 try=1 (4.9s) :: 所以今天不談誰賺多少，談誰家的記憶體要換路走。
+    ✅ [main] cps=5.0 try=1 (6.2s) :: 講白了，三件事。第一，市場的敘事是 NVIDIA
+    ✅ [main] cps=5.6 try=1 (7.7s) :: 資本支出還在往上衝——雖然那個八百多億的數字我要
+    ✅ [main] cps=7.4 try=1 (4.5s) :: 也是核心傳聞：有人說 NVIDIA 拿兩百億美元
+    ✅ [main] cps=5.4 try=1 (4.5s) :: 把路線定成「訓練用 HBM、推理用 SRAM」。
+    ✅ [main] cps=4.8 try=1 (5.7s) :: 這件事我沒有一手來源可以背書，所以它是假設，不是
+    ✅ [main] cps=5.9 try=1 (7.6s) :: 第三，撇開傳聞，技術邏輯本身站得住——為什麼推理
+    ✅ [main] cps=6.3 try=1 (6.8s) :: 你問 AI 一句話要它馬上回，重點是「快取得到」
+    ✅ [main] cps=5.7 try=1 (8.4s) :: 那是 HBM 的主場。一個像高速公路要寬，一個像
+    ✅ [investment] cps=5.5 try=1 (7.5s) :: 順著供應鏈拆給你聽，但先聲明，以下引用的數字很多
+    ✅ [investment] cps=5.9 try=1 (2.7s) :: 都當成參考方向。HBM 這邊，。
+    ✅ [investment] cps=6.2 try=1 (6.1s) :: Micron 跟 Hynix 傳在拚 兩千零二十
+    ✅ [investment] cps=6.4 try=1 (6.7s) :: Micron 據說資本開支開很兇——這方向合理，
+    ✅ [investment] cps=5.8 try=1 (7.8s) :: 臺廠先進封裝這塊，CoWoS 是吃 AI 資本支
+    ✅ [investment] cps=5.5 try=1 (8.2s) :: 至於網路上那個「CoWoS 設備佔半導體設備營收
+    ✅ [investment] cps=3.1 try=1 (2.9s) :: 別當真。雲端端，。
+    ✅ [investment] cps=5.7 try=1 (7.2s) :: 亞馬遜傳 兩千零二十六 資本支出上看兩千億美元—
+    ✅ [investment] cps=4.9 try=1 (2.9s) :: 兩千億這數字偏高、需要查證。
+    ✅ [investment] cps=4.6 try=1 (7.4s) :: 重點是趨勢：雲端沒退縮，只是開始講究選點跟電力，
+    ✅ [opinion] cps=5.5 try=1 (7.1s) :: 以下是我個人看法，不是事實、更不是投資建議。就算
+    ✅ [opinion] cps=5.8 try=1 (5.2s) :: SRAM 用在推理這個技術方向我覺得是真的、也會
+    ✅ [opinion] cps=3.8 try=1 (12.0s) :: 但注意——SRAM 不會把 HBM 幹掉，這不是
+    ✅ [opinion] cps=5.4 try=1 (7.2s) :: 真正的重點是：兩千零二十六 的關鍵字很可能是「訓
+    ✅ [opinion] cps=3.4 try=1 (8.7s) :: 往往不是最亮的那顆晶片，是能同時服務兩條路線的封
+    ✅ [opinion] cps=6.0 try=1 (7.4s) :: 淘金潮裡最穩的生意，通常是賣鏟子的。還有一句老話
+    ✅ [qa] cps=5.0 try=1 (5.8s) :: 來回兩個假想問題。第一，SRAM 會不會把 HB
+    ✅ [qa] cps=7.0 try=1 (6.4s) :: 我的看法是不會，用途不同，訓練還是靠 HBM，兩
+    ✅ [qa] cps=5.9 try=1 (6.6s) :: 第二，散戶這波怎麼看？我個人傾向：與其追那顆最紅
+    ✅ [qa] cps=5.4 try=1 (3.9s) :: 封裝營收佔比是真的被拉起來、有基本面撐著。
+    ✅ [qa] cps=5.9 try=1 (7.3s) :: 但這些數字你一定要自己去財報核實，別聽我或聽部落
+    ✅ [ad_slot] cps=5.4 try=1 (9.5s) :: 如果你也喜歡用工程師視角看科技跟錢，把炒作跟事實
+    ✅ [outro] cps=6.1 try=1 (7.2s) :: 總結一句：AI 記憶體有機會走向 HBM 加 S
+    ✅ [outro] cps=4.7 try=1 (2.3s) :: 看供應鏈比看股價更準。
+    ✅ [outro] cps=5.4 try=1 (7.2s) :: 今天很多數字跟那樁兩百億併購都還是傳聞，我特別標
+    ✅ [outro] cps=5.7 try=1 (4.4s) :: 以上為資訊與個人觀點分享，非投資建議。我們下集見
+⑧ 音檔：episode.mp3  長度 344.6s（含段間停頓、語速 x0.92）
 ⑨ audio_qc：ASR 回轉比對（隔離子進程）…
-   逐句驗證：接受 49/49
-   整段 CER 0.487  長度比 1.021
+   逐句驗證：接受 47/47
+   整段 CER 0.389  長度比 1.042
 ⑩ metadata：標題/描述/shownotes…
-   標題：AI 6000 億美元軍備競賽：資本流向拆解｜NVIDIA 只是第一站
-⑪ 字幕 captions.srt/.vtt + chapters.json
+   標題：HBM vs SRAM：AI 記憶體要分家？Groq 併購傳聞背後的技術邏輯
+⑪ 字幕 captions.srt/.vtt + chapters.json + transcript_timed.json
 ════ 完成 ════
 產出目錄：/Users/tonyliu/workspace/AutoPodcast/shows/tech-invest/episodes/2026-07-02
-  節目音檔：episode.mp3（291.9s）
+  節目音檔：episode.mp3（344.6s）
   逐字稿：transcript.json / captions.srt / captions.vtt
   agent 產出：research/factcheck/outline/metadata.json
