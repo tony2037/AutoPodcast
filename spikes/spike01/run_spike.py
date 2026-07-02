@@ -31,6 +31,8 @@ REF_TEXT = (
 SEED = 20260702
 MODEL_ID = os.environ.get("VOXCPM_MODEL", "openbmb/VoxCPM2")
 OUT_NAME = os.environ.get("SPIKE_OUT", "episode") + ".wav"
+MAX_CHARS = int(os.environ.get("MAX_CHARS", "180"))
+MIN_CHARS = int(os.environ.get("MIN_CHARS", "12"))
 
 
 def main() -> None:
@@ -42,7 +44,7 @@ def main() -> None:
     script = (HERE / "sample_script_zh_en.txt").read_text().strip()
 
     norm = normalize_codeswitch(script, pron)
-    chunks = chunk_text(norm, max_chars=180)
+    chunks = chunk_text(norm, max_chars=MAX_CHARS, min_chars=MIN_CHARS)
     print(f"[chunk] {len(chunks)} 段：")
     for i, c in enumerate(chunks):
         print(f"  {i:02d} ({len(c):3d}字) {c}")
