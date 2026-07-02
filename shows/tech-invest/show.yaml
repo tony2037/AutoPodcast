@@ -19,7 +19,7 @@ hosts:
   - id: tony
     name: "Tony"
     role: host
-    voice_ref: "voice/ref/ref_new.wav"     # 相對 repo 根
+    voice_ref: "voice/ref/ref.wav"     # 相對 repo 根
 
 # outline agent 依此結構模板產骨架（對應 theme.md）
 episode_structure:
