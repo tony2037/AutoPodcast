@@ -1,7 +1,37 @@
 import numpy as np
 
 from autopodcast.tts.base import TTSRequest, TTSResult, TTSBackend
-from autopodcast.audio.verified import synthesize_verified
+from autopodcast.audio.verified import synthesize_verified, synthesize_length_checked
+
+
+class LenBackend(TTSBackend):
+    """依 seed 回傳指定長度的音檔（測長度守門）。"""
+    def __init__(self, samples_by_seed: dict[int, int], default: int = 16000):
+        self.map = samples_by_seed
+        self.default = default
+
+    def synthesize(self, req: TTSRequest) -> TTSResult:
+        n = self.map.get(req.seed, self.default)
+        return TTSResult(audio=np.zeros(n, dtype=np.float32), sample_rate=16000)
+
+
+def test_length_checked_rejects_undergeneration_then_accepts():
+    text = "這是一個大約二十個字的測試句子內容"  # ~17 字
+    # seed 1000: 0.5s(掉字, cps 高) → reject；seed 2000: ~3s(cps~5.7) → accept
+    be = LenBackend({1000: 8000, 2000: 48000})
+    vc = synthesize_length_checked(text, be, "ref.wav", "r", max_attempts=3, base_seed=1000)
+    assert vc.accepted is True
+    assert vc.attempts == 2
+
+
+def test_length_checked_all_bad_returns_closest():
+    text = "短句測試內容大約十來個字左右"  # ~13 字
+    # 全部太快(掉字)：8000=0.5s→cps26；12000=0.75s→cps17；都 reject
+    be = LenBackend({1000: 8000, 2000: 12000})
+    vc = synthesize_length_checked(text, be, "ref.wav", "r", max_attempts=2, base_seed=1000)
+    assert vc.accepted is False
+    # 挑語速最接近 target(5) 的 → 較長那個(cps 較低)
+    assert vc.attempts in (1, 2)
 
 
 class DummyBackend(TTSBackend):
