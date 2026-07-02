@@ -1,10 +1,5 @@
-# 中英混合唸法對照（正規化時逐詞覆蓋；縮寫拆字母、品牌給中文唸法）
-GPU: "G P U"
-CPU: "C P U"
-GPT: "G P T"
-API: "A P I"
-AI: "A I"
-CUDA: "庫達"
-NVIDIA: "輝達"
-TSMC: "台積電"
-HBM: "H B M"
+# 中英混合唸法對照。
+# 實測：把英文縮寫硬拆成字母（GPU→G P U）反而讓 0.5B 咬字更糊；
+# 雙語 VoxCPM 直接唸原生英文更自然，故預設留空，只在確有需要時逐詞加。
+# 數字/百分比由 normalize_codeswitch 的 wetext 展開，不放這裡。
+{}

@@ -30,7 +30,7 @@ tts:
   normalize: false          # 我們自己用 wetext 展開數字，模型不再重複 TN（避免 retry_badcase 誤判）
   asr_verify_model: "medium"        # 逐句驗證用（常駐 worker，求快）
   asr_model: "large-v3"             # 最終整段 audio_qc 用（求準）
-  max_attempts: 4
+  max_attempts: 2
 
 audio:
   crossfade_s: 0.15

@@ -13,7 +13,7 @@ cadence:
   schedule: "0 22 * * *"       # 每晚 22:00（orchestrator 判斷是否到期；MVP 手動觸發）
   timezone: "Asia/Taipei"
 
-target_duration_min: 4          # demo 集數做短，配合本機 TTS 速度
+target_duration_min: 3          # demo 集數做短，配合本機 TTS 速度
 
 hosts:
   - id: tony

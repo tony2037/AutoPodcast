@@ -1,6 +1,7 @@
 """驗證完整合成路徑（與 pipeline 相同）：AsrWorker + synthesize_transcript + 隔離最終 ASR。
 用來確認新門檻下 chunk 會 accept 且音檔乾淨，且量測整段耗時。"""
 from __future__ import annotations
+import sys
 import time
 from pathlib import Path
 import soundfile as sf
@@ -24,7 +25,9 @@ SEGS = [
 
 def main():
     ctx = load_show("tech-invest")
-    be = VoxCPMBackend(model_id="openbmb/VoxCPM-0.5B", default_timesteps=30,
+    model_id = sys.argv[1] if len(sys.argv) > 1 else "openbmb/VoxCPM-0.5B"
+    print(f"[model] {model_id}")
+    be = VoxCPMBackend(model_id=model_id, default_timesteps=30,
                        retry_badcase=False, normalize=False)
     w = AsrWorker(model_size="medium")
     t0 = time.time()
