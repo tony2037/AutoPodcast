@@ -1,0 +1,28 @@
+[project]
+name = "autopodcast"
+version = "0.0.1"
+description = "Automated multi-show podcast pipeline"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "numpy>=1.26,<2.2",
+    "soundfile>=0.12",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+tts = ["voxcpm", "torch>=2.5", "numba>=0.60", "llvmlite>=0.43"]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/autopodcast"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["slow: requires the VoxCPM model / GPU (skipped by default in CI)"]

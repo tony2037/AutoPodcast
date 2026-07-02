@@ -1,0 +1,6 @@
+# 中英混合唸法對照（spike 用；正式版移到 shows/<id>/pronunciations.yaml）
+GPU: "G P U"
+CPU: "C P U"
+AI: "A I"
+CUDA: "庫達"
+NVIDIA: "輝達"

@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# uv
+uv.lock
+
+# spike 輸出音檔（大檔，不進 git）
+spikes/**/out/
+
+# 大型參考音備份（保留 16k 的 ref.wav，備份不進 git）
+voice/ref/ref_source*.wav
+voice/ref/ref_source*.m4a
