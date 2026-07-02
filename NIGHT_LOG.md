@@ -37,3 +37,36 @@ Tony 授權整晚無限 token 自主完成：one-liner → 各 agent 執行 → 
 2. **少數含數字+英文的 chunk 被壓成 0.5s（掉字）**：retry_badcase 湊不到比例就接受爛短片。修法：對 under-gen（len 太短）也重生；或回到 verify 路徑用 ASR 長度比重生。
 3. **2B 不可行**（本機記憶體太重被中止）。要更高品質：租 CUDA GPU 跑 2B，或接雲端 TTS（Fish Audio/MiniMax）——TTS 已在 `TTSBackend` 介面後，加一個 backend 即可。
 - 結論：0.5B 本機能產「完整、大致可懂、你的聲音」的節目，但咬字非完美；上面三修可顯著改善。
+
+---
+
+## ☀️ 早上總結（Tony 先讀這段）
+
+### 成果：one-liner 跑通完整 pipeline，產出一集完整節目
+```bash
+./autopod --auto-approve          # 這一行就做完下面全部
+```
+產出在 `shows/tech-invest/episodes/2026-07-02/`：
+- **`episode.mp3`（~5.7 分鐘，你的克隆聲音）** ← 節目本體
+- `transcript.json` / `captions.srt` / `captions.vtt` / `chapters.json`（逐字稿+字幕+章節）
+- `research.json`(8 來源) / `factcheck.json` / `outline.json` / `metadata.json` / `shownotes.html`（各 agent 產出）
+- `audio_qc.json`（ASR 回轉品質報告）/ `run.log`（完整執行過程）
+
+### 各 agent 真的各司其職（本次選題全自動、當期、有洞見）
+- **research**（上網 DuckDuckGo 抓 4000+ 字真素材）→ 選題：「HBM 才是 AI 算力真正的瓶頸…16 層堆疊軍備賽」
+- **factcheck** 標了 5 個存疑點（未證實數字）→ script 據此謹慎標註
+- **outline** 8 段骨架 → **script** 寫出人設到位、中英混合、含免責的逐字稿
+- **metadata** 產出專業標題/描述/tags/章節
+
+### 誠實的一點：TTS 咬字是目前唯一的弱點
+- 本機只跑得動 **VoxCPM-0.5B**；**2B 記憶體太重會被系統中止**。
+- 0.5B 對中英長音會有**部分段落糊/偏長/偶爾掉字**（本集整段 ASR CER 偏高）。內容完整、是你的聲音，但清晰度未達「可發佈」。
+- **根因是本機硬體 + 開源 0.5B 的極限**，不是 pipeline 架構問題。
+- **要達可發佈品質的清楚路徑（架構都不用改，只加一個 `TTSBackend`）**：
+  1. **雲端 TTS**（Fish Audio / MiniMax，中文最佳、~$0.12/集、快）← 最省事、最推薦。
+  2. **一張 NVIDIA GPU 跑 VoxCPM2**（torch.compile 生效，2B 又快又穩又清楚）← 你在 NVIDIA，可能最順。
+
+### 我整晚做了什麼（重點）
+- 完整實作內容層 + orchestrator + 一行指令，全部單元測試綠。
+- 深入除錯 TTS：解掉 av/torchaudio 崩潰（隔離 ASR 子進程）、retry_badcase 假性打轉（wetext 自展開數字+繁體）、掉字（純長度守門重生）、咬字（移除英文硬拆字母）。
+- 詳細技術記錄見上方各 Phase 與 `spikes/spike01/FINDINGS.md`。

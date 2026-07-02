@@ -1,42 +1,42 @@
 {
-  "topic_title": "AI 四巨頭 6000 億美元資本支出軍備競賽：錢往哪流，誰跟著吃肉",
-  "hook": "四家公司今年要砸超過 6000 億美元蓋 AI 基建——這金額比大多數國家的年度預算還高，而 NVIDIA 單季就靠這個吃到 816 億營收。",
-  "summary": "2026 年 Google、Microsoft、Meta、Amazon 四大 CSP 的 AI 資本支出合計上看 6000 億美元，加上甲骨文，北美 CSP 資本支出年增 61% 到 3851 億美元。這筆錢正從 GPU 一路往下游擴散：HBM、CoWoS 先進封裝、液冷散熱、電力設備。重點不只是買晶片，而是整個資料中心進入「國家級基建」等級的軍備競賽。",
+  "topic_title": "HBM 才是 AI 算力真正的瓶頸：NVIDIA 開始逼供應商交 16 層堆疊，這場記憶體軍備賽誰吃到肉",
+  "hook": "NVIDIA 上季營收 816 億美元、年增 85%，但真正卡住整個 AI 產業的不是 GPU，是塞在旁邊那幾顆記憶體——HBM。",
+  "summary": "市場焦點都在 NVIDIA 的財報數字，但供應鏈的真實瓶頸在 HBM。每一代加速器的記憶體容量都在往上跳，NVIDIA 已經在逼三星、SK 海力士、美光交 16 層堆疊 HBM，2027 年合約價談判膠著、漲價與需求同步走強。這把三家記憶體廠推上了 AI 供應鏈最關鍵、也最賺的位置。",
   "points": [
     {
-      "claim": "NVIDIA 最新一季營收再創紀錄，需求還在加速",
-      "detail": "截至 2026/4/26 的 Q1 營收 816 億美元，季增 20%、年增 85%；前一季 Q4（截至 1/25）為 681 億美元，年增 73%。年增率從 73% 拉到 85%，代表 CSP 採購不但沒放緩，還在加速。",
+      "claim": "NVIDIA 財報創新高，但成長引擎背後靠的是記憶體堆疊量的提升",
+      "detail": "NVIDIA FY2026 Q1（截至 2026/4/26）營收 816 億美元，季增 20%、年增 85%；前一季 Q4 也是 681 億美元、年增 73%。連續高成長背後，Rubin Ultra 大幅提升單顆 GPU 的 HBM 容量。",
       "source_url": "https://investor.nvidia.com/financial-info/financial-reports/default.aspx"
     },
     {
-      "claim": "AI 四巨頭 2026 資本支出超過 6000 億美元",
-      "detail": "Google、Microsoft、Meta、Amazon 四家 2026 年 AI 相關 CapEx 預估合計超過 6000 億美元。科技巨頭正從市場偏好的「輕資產」模式，轉向重資產、蓋廠買地建電網的路線。",
-      "source_url": "https://havingchien.substack.com/p/ai-613"
+      "claim": "NVIDIA 已正式向供應商施壓，要求最快 2026 Q4 交貨 16 層堆疊 HBM",
+      "detail": "據市場消息，NVIDIA 逼三星、SK 海力士、美光加速 16 層堆疊 HBM 研發，把交貨時程往前拉，等於把記憶體廠的良率與產能逼到極致。",
+      "source_url": "https://today.line.me/tw/v3/article/pe1Ze5N"
     },
     {
-      "claim": "北美 CSP 加甲骨文資本支出年增 61%，2027 續增",
-      "detail": "北美 4 大 CSP + 甲骨文 2026 資本支出成長 61% 至 3851 億美元，2027 年再成長 18% 到 4539 億美元。這些業者主力仍採購 NVIDIA，但同時自研 ASIC 分散風險。",
-      "source_url": "https://www.esunsec.com.tw/article/post/478"
-    },
-    {
-      "claim": "錢從 GPU 往下游擴散：HBM、CoWoS、液冷、電力",
-      "detail": "NVIDIA Rubin Ultra 大幅提升單 GPU HBM 容量，加上 Google TPU 等 ASIC 需求，撐起 HBM 高檔需求，2027 合約價談判膠著、漲價與需求同步走強。台廠受惠鏈涵蓋日月光（先進封裝 LEAP 部門 2026 營收上看 35 億美元）、力成、超豐、頎邦等後段封測。",
+      "claim": "2027 年 HBM 合約價談判膠著，漲價與需求同步走強",
+      "detail": "TrendForce 指出，Vera Rubin SOCAMM 容量下修是供應端限制、非需求下修；每台 server 的 HBM 需求由 NVIDIA Rubin Ultra 與 Google TPU 等 AI ASIC 雙引擎撐在高檔。",
       "source_url": "https://www.trendforce.com.tw/research/download/RP260609UA"
     },
     {
-      "claim": "電力成為下一個瓶頸，也是新受惠鏈",
-      "detail": "高盛估未來十年歐洲電力需求因資料中心擴張增加 4–5 成，輸配電支出需近 8000 億歐元、太陽能與風電投資需近 8500 億歐元。AI 算力的真正天花板正從晶片轉向電力與電網。",
-      "source_url": "https://e-info.org.tw/node/240066"
+      "claim": "HBM 正在吃掉更多晶圓產能，且每代加速器容量都在上升",
+      "detail": "SemiAnalysis 的 Dylan Patel 指出，AI 推理與 long context 進一步拉高記憶體需求；HBM 佔用產能上升，排擠傳統記憶體，供需失衡加劇。",
+      "source_url": "https://techorange.com/2026/03/16/semianalysis-dylan-patel/"
+    },
+    {
+      "claim": "AI 資料中心資本支出仍在狂飆，撐住整條記憶體需求",
+      "detail": "2026 全球 IT 支出預估衝上 6.31 兆美元，其中資料中心系統年增率達 55.8%；字節跳動今年資本支出計畫超過人民幣 2,000 億元、增 25%，AWS 光喬治亞州一地就投至少 110 億美元。",
+      "source_url": "https://pchome.megatime.com.tw/news/cat2/20260511/77846684389931329003.html"
     }
   ],
   "sources": [
     "https://investor.nvidia.com/financial-info/financial-reports/default.aspx",
     "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
-    "https://havingchien.substack.com/p/ai-613",
-    "https://www.esunsec.com.tw/article/post/478",
     "https://www.trendforce.com.tw/research/download/RP260609UA",
-    "https://e-info.org.tw/node/240066",
-    "https://vocus.cc/article/699fb9b2fd8978000117623d",
-    "https://grenade.tw/blog/ai-concept-stocks-2026/"
+    "https://today.line.me/tw/v3/article/pe1Ze5N",
+    "https://techorange.com/2026/03/16/semianalysis-dylan-patel/",
+    "https://pchome.megatime.com.tw/news/cat2/20260511/77846684389931329003.html",
+    "https://money.udn.com/money/story/5604/9494099",
+    "https://finews.tw/bofa-top-ai-chip-stocks-2026/"
   ]
 }

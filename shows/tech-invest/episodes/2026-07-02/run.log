@@ -1,32 +1,68 @@
 ════ AutoPodcast :: 科技與錢 :: 2026-07-02 ════
 ① research：上網蒐集素材（DuckDuckGo）…
-   取得素材 4730 字
+   取得素材 4134 字
 ① research：選題 + 整理…
-   選題：AI 四巨頭 6000 億美元資本支出軍備競賽：錢往哪流，誰跟著吃肉
-   鉤子：四家公司今年要砸超過 6000 億美元蓋 AI 基建——這金額比大多數國家的年度預算還高，而 NVIDIA 單季就靠這個吃到 816 億營收。
+   選題：HBM 才是 AI 算力真正的瓶頸：NVIDIA 開始逼供應商交 16 層堆疊，這場記憶體軍備賽誰吃到肉
+   鉤子：NVIDIA 上季營收 816 億美元、年增 85%，但真正卡住整個 AI 產業的不是 GPU，是塞在旁邊那幾顆記憶體——HBM。
 ② factcheck：查核…
-   safe_to_use=True notes=5
+   safe_to_use=True notes=8
 ③ outline：編排段落…
    段落數=8
 ④ script：寫逐字稿…
-   工作標題：AI 6000 億美元軍備競賽：錢往哪流，誰跟著吃肉  段數=8
+   工作標題：HBM 才是 AI 算力真正的瓶頸：記憶體三雄的軍備賽  段數=8
 ⑤ quality_gate：檢查…
    ✅ 通過
 ⑥ human gate：--auto-approve 自動核准。
 ⑦ TTS：openbmb/VoxCPM-0.5B（ASR 閘 large-v3）逐句合成…
    快路徑：retry_badcase 限長 + 不迴圈內 ASR（最終整段 QC）
-    ✅ [cold_open] (6.0s) :: 先講一個誇張的數字。今年四大科技巨頭在 AI 基
-    ✅ [cold_open] (15.8s) :: 據市場預估要砸超過 六千 億美元——這金額比大多
-    ✅ [cold_open] (6.2s) :: 而根據市場預估，NVIDIA 光是一季就靠這波吃
-    ✅ [cold_open] (5.3s) :: 這集我想跟你講清楚一件事：這麼多錢到底往哪裡流，
-    ✅ [cold_open] (2.2s) :: 跟著錢走，你就看懂這波軍備競賽。
-    ✅ [chit_chat] (6.4s) :: 歡迎回來。我最近一直在想一個很反直覺的事：科技巨
-    ✅ [chit_chat] (5.5s) :: 就是軟體、不碰廠房。結果現在呢？一個個搶著蓋資料
-    ✅ [chit_chat] (8.8s) :: 這個轉彎大到我這種工程師看了都覺得離譜。今天就來
-    ✅ [main] (14.5s) :: 先講數字。根據市場流傳的財報數字，NVIDIA 
-    ✅ [main] (6.0s) :: 季增 百分之二十、年增 百分之八十五。
-    ✅ [main] (18.0s) :: 我要先誠實說：這些是近期或未來的財報數字，我沒辦
-    ✅ [main] (12.0s) :: 重點在趨勢——如果年增率真的從上一季的七成多拉到
-    ✅ [main] (12.2s) :: 還在加速。往上一層看，據券商跟市場預估，Goog
-    ✅ [main] (0.5s) :: Amazon 這四家 两千零二十六 年的 AI 
-    ✅ [main] (0.6s) :: 如果把北美 CSP 加上甲骨文，两千零二十六 年
+    ✅ [cold_open] cps=6.0 try=1 (7.2s) :: 歡迎回來。先講一個反直覺的點：大家都在盯 NVI
+    ✅ [cold_open] cps=5.6 try=1 (7.5s) :: 但真正卡住整個 AI 產業的，不是 GPU 本身
+    ✅ [cold_open] cps=2.5 try=1 (10.0s) :: 講白了，GPU 再猛，餵不飽記憶體，算力就上不去
+    ✅ [cold_open] cps=3.8 try=1 (6.1s) :: 今天這集，我要講的就是這個被大家忽略的真瓶頸。
+    ⚠️ [chit_chat] cps=2.5 try=1 (17.1s) :: 我在 NVIDIA 寫程式，最有感的一件事就是：
+    ⚠️ [chit_chat] cps=2.0 try=2 (14.2s) :: 年增幾成」，卻很少人問一句——這些算力到底被什麼
+    ✅ [chit_chat] cps=6.1 try=1 (4.4s) :: 答案往往不在最亮的那顆晶片，而在旁邊那個不起眼的
+    ⚠️ [chit_chat] cps=43.8 try=1 (0.5s) :: 今天主軸就是這個：HBM 記憶體的軍備賽。
+    ✅ [main] cps=6.0 try=1 (7.4s) :: 先講 HBM 是什麼。它就是高頻寬記憶體，直接堆
+    ✅ [main] cps=3.4 try=1 (12.2s) :: 重點在「堆疊」兩個字——把很多層 DRAM 疊起
+    ✅ [main] cps=2.8 try=1 (11.6s) :: 每一代 AI 加速器，HBM 容量都在往上跳。市
+    ✅ [main] cps=4.3 try=1 (9.9s) :: NVIDIA 已經在推供應商，最快 兩千零二十六
+    ✅ [main] cps=4.4 try=1 (10.0s) :: 等於把記憶體廠的良率跟產能逼到極限——我要強調，
+    ✅ [main] cps=4.1 try=1 (8.6s) :: 不是官方確認。至於趨勢面，SemiAnalysi
+    ✅ [main] cps=9.4 try=2 (3.5s) :: AI 推理跟 long context 會進一步
+    ✅ [main] cps=6.5 try=1 (4.6s) :: HBM 會吃掉更多晶圓產能，排擠掉傳統記憶體，供
+    ⚠️ [main] cps=1.9 try=1 (9.7s) :: 這個大方向，我自己覺得是站得住腳的。
+    ✅ [investment] cps=5.3 try=1 (7.4s) :: 那誰吃到肉？先講數字，但我要先聲明這些都是市場預
+    ⚠️ [investment] cps=2.2 try=2 (13.9s) :: 兩千零二十六 年全球 IT 支出被預估衝上 六點
+    ✅ [investment] cps=3.5 try=2 (12.2s) :: 其中資料中心繫統年增可能超過五成——這是 Gar
+    ✅ [investment] cps=3.0 try=1 (14.7s) :: 字節跳動今年資本支出據報導超過人民幣兩千億、AW
+    ✅ [investment] cps=3.2 try=2 (8.2s) :: 這些錢往哪流？往資料中心、往加速器、最後往 HB
+    ✅ [investment] cps=3.8 try=1 (10.1s) :: 而 HBM 主力供應商就三家：三星、SK 海力士
+    ✅ [investment] cps=8.1 try=1 (5.0s) :: 這把三家推上了 AI 供應鏈最關鍵、也最賺的位置
+    ✅ [investment] cps=4.0 try=1 (9.2s) :: 某些容量下修其實是供應端做不出來、不是需求變弱，
+    ⚠️ [opinion] cps=12.0 try=1 (2.0s) :: 我自己的看法是——賣鏟子的不只有 NVIDIA。
+    ✅ [opinion] cps=11.0 try=1 (3.3s) :: 真正的護城河，在誰能穩定量產 十六 層堆疊、而且
+    ✅ [opinion] cps=7.4 try=2 (6.2s) :: 這是硬功夫，不是砸錢就馬上追得上。但風險也要講清
+    ✅ [opinion] cps=3.3 try=1 (11.0s) :: 而且記憶體這個產業本質上有週期性，漲上去也會跌下
+    ✅ [opinion] cps=4.0 try=2 (4.0s) :: 以上是我的個人看法，非投資建議。
+    ✅ [qa] cps=5.4 try=1 (7.8s) :: 來回兩個假想提問。第一個：HBM 一直漲價，會不
+    ✅ [qa] cps=2.8 try=2 (10.0s) :: 我的看法是短期成本壓力一定有，但只要 AI 需求
+    ✅ [qa] cps=5.5 try=1 (4.4s) :: NVIDIA 有定價權可以往下游轉嫁，衝擊有限。
+    ✅ [qa] cps=2.8 try=1 (14.7s) :: 第二個：真的只有這三家能做 十六 層堆疊嗎？有沒
+    ✅ [qa] cps=3.2 try=2 (14.8s) :: 短期內三家寡佔是常態；長線當然可能有人切進來，但
+    ✅ [ad_slot] cps=10.5 try=1 (3.4s) :: 如果你喜歡這種從技術角度反推投資邏輯的講法，幫我
+    ✅ [ad_slot] cps=2.8 try=2 (10.1s) :: 順手分享給那個只看股價、不看供應鏈的朋友，下一集
+    ⚠️ [outro] cps=2.2 try=2 (16.2s) :: 總結一句：GPU 是主角沒錯，但 HBM 才是決
+    ⚠️ [outro] cps=2.3 try=2 (16.2s) :: 記憶體三雄，值得你盯著。以上為資訊與個人觀點分享
+⑧ 音檔：episode.mp3  長度 343.7s
+⑨ audio_qc：ASR 回轉比對（隔離子進程）…
+   逐句驗證：接受 31/39
+   整段 CER 1.089  長度比 1.35
+⑩ metadata：標題/描述/shownotes…
+   標題：HBM 記憶體才是 AI 算力真瓶頸：三星、海力士、美光的軍備賽
+⑪ 字幕 captions.srt/.vtt + chapters.json
+════ 完成 ════
+產出目錄：/Users/tonyliu/workspace/AutoPodcast/shows/tech-invest/episodes/2026-07-02
+  節目音檔：episode.mp3（343.7s）
+  逐字稿：transcript.json / captions.srt / captions.vtt
+  agent 產出：research/factcheck/outline/metadata.json

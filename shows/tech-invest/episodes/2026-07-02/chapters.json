@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "冷開場 hook"
+    },
+    {
+      "startTime": 30.2,
+      "title": "開場閒聊"
+    },
+    {
+      "startTime": 65.84,
+      "title": "主題講解"
+    },
+    {
+      "startTime": 142.01,
+      "title": "投資角度"
+    },
+    {
+      "startTime": 221.45,
+      "title": "個人看法"
+    },
+    {
+      "startTime": 247.26,
+      "title": "QA 環節"
+    },
+    {
+      "startTime": 298.27,
+      "title": "廣告位（MVP=自我推廣 CTA）"
+    },
+    {
+      "startTime": 311.49,
+      "title": "收尾"
+    }
+  ]
+}

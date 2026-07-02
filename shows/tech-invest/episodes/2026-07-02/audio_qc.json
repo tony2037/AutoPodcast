@@ -1,0 +1,322 @@
+{
+  "chunks": 39,
+  "accepted": 31,
+  "mean_verify_cer": null,
+  "per_chunk": [
+    {
+      "text": "歡迎回來。先講一個反直覺的點：大家都在盯 NVIDIA 的 GPU、盯它的財報數字，。",
+      "cer": -1.0,
+      "len_ratio": 5.97,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "但真正卡住整個 AI 產業的，不是 GPU 本身，是塞在它旁邊那幾顆記憶體，HBM。",
+      "cer": -1.0,
+      "len_ratio": 5.59,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "講白了，GPU 再猛，餵不飽記憶體，算力就上不去。",
+      "cer": -1.0,
+      "len_ratio": 2.5,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "今天這集，我要講的就是這個被大家忽略的真瓶頸。",
+      "cer": -1.0,
+      "len_ratio": 3.78,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "我在 NVIDIA 寫程式，最有感的一件事就是：外面市場一天到晚問「這季營收多少、。",
+      "cer": -1.0,
+      "len_ratio": 2.45,
+      "attempts": 1,
+      "accepted": false,
+      "asr": ""
+    },
+    {
+      "text": "年增幾成」，卻很少人問一句——這些算力到底被什麼東西卡住？",
+      "cer": -1.0,
+      "len_ratio": 2.04,
+      "attempts": 2,
+      "accepted": false,
+      "asr": ""
+    },
+    {
+      "text": "答案往往不在最亮的那顆晶片，而在旁邊那個不起眼的零件。",
+      "cer": -1.0,
+      "len_ratio": 6.14,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "今天主軸就是這個：HBM 記憶體的軍備賽。",
+      "cer": -1.0,
+      "len_ratio": 43.75,
+      "attempts": 1,
+      "accepted": false,
+      "asr": ""
+    },
+    {
+      "text": "先講 HBM 是什麼。它就是高頻寬記憶體，直接堆在 GPU 旁邊，用來餵資料給算力核心。",
+      "cer": -1.0,
+      "len_ratio": 5.98,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "重點在「堆疊」兩個字——把很多層 DRAM 疊起來，層數越高、容量越大、頻寬越猛。",
+      "cer": -1.0,
+      "len_ratio": 3.35,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "每一代 AI 加速器，HBM 容量都在往上跳。市場上有傳聞說，。",
+      "cer": -1.0,
+      "len_ratio": 2.76,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "NVIDIA 已經在推供應商，最快 兩千零二十六 年底交出 十六 層堆疊的 HBM，。",
+      "cer": -1.0,
+      "len_ratio": 4.33,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "等於把記憶體廠的良率跟產能逼到極限——我要強調，這個時程跟施壓的說法目前還是市場消息、。",
+      "cer": -1.0,
+      "len_ratio": 4.4,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "不是官方確認。至於趨勢面，SemiAnalysis 這類分析也指出，。",
+      "cer": -1.0,
+      "len_ratio": 4.09,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "AI 推理跟 long context 會進一步拉高記憶體需求，。",
+      "cer": -1.0,
+      "len_ratio": 9.38,
+      "attempts": 2,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "HBM 會吃掉更多晶圓產能，排擠掉傳統記憶體，供需越來越緊。",
+      "cer": -1.0,
+      "len_ratio": 6.47,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "這個大方向，我自己覺得是站得住腳的。",
+      "cer": -1.0,
+      "len_ratio": 1.86,
+      "attempts": 1,
+      "accepted": false,
+      "asr": ""
+    },
+    {
+      "text": "那誰吃到肉？先講數字，但我要先聲明這些都是市場預估或報導、不是定論。需求端，。",
+      "cer": -1.0,
+      "len_ratio": 5.3,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "兩千零二十六 年全球 IT 支出被預估衝上 六點三一兆美元，。",
+      "cer": -1.0,
+      "len_ratio": 2.23,
+      "attempts": 2,
+      "accepted": false,
+      "asr": ""
+    },
+    {
+      "text": "其中資料中心繫統年增可能超過五成——這是 Gartner 之類機構的預測，變動很大。",
+      "cer": -1.0,
+      "len_ratio": 3.45,
+      "attempts": 2,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "字節跳動今年資本支出據報導超過人民幣兩千億、AWS 光喬治亞州一地就傳投超過一百億美元。",
+      "cer": -1.0,
+      "len_ratio": 2.99,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "這些錢往哪流？往資料中心、往加速器、最後往 HBM。",
+      "cer": -1.0,
+      "len_ratio": 3.19,
+      "attempts": 2,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "而 HBM 主力供應商就三家：三星、SK 海力士、美光——這點是確定的事實。",
+      "cer": -1.0,
+      "len_ratio": 3.77,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "這把三家推上了 AI 供應鏈最關鍵、也最賺的位置。TrendForce 也提到，。",
+      "cer": -1.0,
+      "len_ratio": 8.13,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "某些容量下修其實是供應端做不出來、不是需求變弱，等於供給是瓶頸、需求還在。",
+      "cer": -1.0,
+      "len_ratio": 4.02,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "我自己的看法是——賣鏟子的不只有 NVIDIA。",
+      "cer": -1.0,
+      "len_ratio": 12.0,
+      "attempts": 1,
+      "accepted": false,
+      "asr": ""
+    },
+    {
+      "text": "真正的護城河，在誰能穩定量產 十六 層堆疊、而且良率過得了關的記憶體廠。",
+      "cer": -1.0,
+      "len_ratio": 10.98,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "這是硬功夫，不是砸錢就馬上追得上。但風險也要講清楚：良率跟產能都是變數，做不出來就吃不到；。",
+      "cer": -1.0,
+      "len_ratio": 7.37,
+      "attempts": 2,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "而且記憶體這個產業本質上有週期性，漲上去也會跌下來，不會永遠是賣方市場。",
+      "cer": -1.0,
+      "len_ratio": 3.26,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "以上是我的個人看法，非投資建議。",
+      "cer": -1.0,
+      "len_ratio": 4.0,
+      "attempts": 2,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "來回兩個假想提問。第一個：HBM 一直漲價，會不會反過來壓縮 NVIDIA 的毛利？",
+      "cer": -1.0,
+      "len_ratio": 5.36,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "我的看法是短期成本壓力一定有，但只要 AI 需求撐住，。",
+      "cer": -1.0,
+      "len_ratio": 2.8,
+      "attempts": 2,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "NVIDIA 有定價權可以往下游轉嫁，衝擊有限。",
+      "cer": -1.0,
+      "len_ratio": 5.45,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "第二個：真的只有這三家能做 十六 層堆疊嗎？有沒有第四家攪局？以現在的技術門檻，。",
+      "cer": -1.0,
+      "len_ratio": 2.79,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "短期內三家寡佔是常態；長線當然可能有人切進來，但堆疊層數越高、良率門檻越可怕，攪局沒那麼容易。",
+      "cer": -1.0,
+      "len_ratio": 3.18,
+      "attempts": 2,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "如果你喜歡這種從技術角度反推投資邏輯的講法，幫我一個忙——訂閱、追蹤，。",
+      "cer": -1.0,
+      "len_ratio": 10.47,
+      "attempts": 1,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "順手分享給那個只看股價、不看供應鏈的朋友，下一集別錯過。",
+      "cer": -1.0,
+      "len_ratio": 2.78,
+      "attempts": 2,
+      "accepted": true,
+      "asr": ""
+    },
+    {
+      "text": "總結一句：GPU 是主角沒錯，但 HBM 才是決定這場戲能演多久的關鍵。",
+      "cer": -1.0,
+      "len_ratio": 2.23,
+      "attempts": 2,
+      "accepted": false,
+      "asr": ""
+    },
+    {
+      "text": "記憶體三雄，值得你盯著。以上為資訊與個人觀點分享，非投資建議。我們下集見。",
+      "cer": -1.0,
+      "len_ratio": 2.29,
+      "attempts": 2,
+      "accepted": false,
+      "asr": ""
+    }
+  ],
+  "overall_cer": 1.089,
+  "overall_len_ratio": 1.35,
+  "asr_text": "它们能够采用Vidia的GPU和它的财报数字就像小区长讲的这个AI产业的不是GPU本身是塞在它旁边的那几颗记忆体本来在讲他要偷自己要用派对付的版本天气流汗的要找到哪个方法要找到哪个版本要找到哪个版本成绩应该上不去一个大高地上的GPU按照家里都让自己变一个被大家忽略的真平静唯一的优势是要成绩加强其实也超适应好 感谢大家的观看开场先聊到这儿我们正式开始我在本地的市场城市最有感的一件事就是外面市场一天到晚问自己营销多给OK 跳了一段内存的哈扎高这个状态标杂被绑在军团额头的标签分别没有箱子但口袋标杂没得够绑让其够被绑得虚而分析了不堪的压力而却对尼维德尼加菲伦标签的对手标对我们对问题的晶片而在旁边那个不起眼的零件好 标杂被它变成了一个失败的小车创作的费用器创作的费用器直接堆在GPU旁邊用來為資料給算力核心而Ureth的Lux1 年增起來成世界工程師今天我們來聊一件事為什麼這波AI的浪潮真正賺到錢的不見得是做模型的那一局來成數越高,容量越大,頻寬越猛整本纯净态战但是我们刚刚谈到的什么Someday那个WZBS埋伐这代表那时候代表你现在可以Gag for a PsychologistAge Ready跟Long Context会进一步拉高记忆体需求那个可以指传统记忆体给这种记忆体可以供需越来越紧Gasterthat's money to eatGag for Africa什么传统这种代表可以Gag可以谈论这个Blan to Juvenile是一个大方向我自己觉得是站得住脚的Galactic of the SeaFigure of the Galaxy因此我们则可以图示的全球经济研究项目的全场预估或报道不是定论区球端好 刚刚的 阿嘎料理呢到这一六月间 我们建议哈勒增加赚赚钱 还是在烧未来OK 先聊到这 我们正式开始2026年全球IT支出被预估冲上6.3亿兆美元那听听那声音 要变音声 来烧未来好 开场 先聊到这 我们正式开始其中 资料中心系统年增可能超过5成这是Gartner之类机构的预测变动很大然后加上了昨天的资产市面积一个一大天是8.1亿加上了瑞利成年级河域达的一个资产市面积加上了一大笔高的资产市面积成立了每一期各个TEEZ的购卷加上了加上了加上了超过100亿美元然后加上了这个这个这个表这个我们我们的这个这个这个这个这个这个这个这个这个这个这个这个这个这个这个这个这个这个这个又還是以怪獸的供應商做三家三星 SK 海力士 美光這點是確定的事實把三家推上了 AI 供應鏈最關鍵也最賺的位置ChainForce 也提到Negro does a botFor the style around the videoGang video 第二季供應端做不出來不是需求變弱等於供給是瓶頸需求還在大大光是得不只有 NVIDIA收藏掉我們天災看上來就過了關的記憶體長我真的是做模型的那些人看清楚,良率跟产能都是变数,做不出来就吃不到刚才说的比奥兹城建筑是比较刺激的你大家这个的心里感觉,对于有决定的阶段,是比较划算的关键是对于你感受到这个网络备方市场对,投资建议,就会提供一些规则,等你来投资投资要提问,第一个,HBM一直涨价,会不会反过来压缩NVIDIA的毛利?這家公司到底是在賺真錢,還是在燒未來?好,開場先聊到這,我們正式開始我的看法是短期成本壓力一定有,但只要AI需求撐住電競總監Bernina就跟著從該往下游轉駕,衝擊有限制造機給大陸的Belgian電力,還有配卡燈面燈格的飛火針燈格不再燒未來OK 長線聊到這 我們正式開始順手分享給那個只看股價不看供應鏈的朋友下一集別錯過這集的主題是能夠提供一段漫長的論題能夠提供一段漫長的論題能夠提供一段漫長的論題OK 佛珍倫 這個特朗普我要質問一個問題這家公司到底是在轉真前还是在烧未来开场先聊到这我们正式开始记忆体三雄值得你盯着以上为资讯与个人观点分享非投资建议我们下集见"
+}
