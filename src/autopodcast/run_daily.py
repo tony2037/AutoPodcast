@@ -135,13 +135,20 @@ def main() -> int:
         model_id=tts_cfg.get("model_id", "openbmb/VoxCPM-0.5B"),
         default_timesteps=tts_cfg.get("inference_timesteps", 30),
         default_cfg=tts_cfg.get("cfg_value", 2.0),
-        normalize=tts_cfg.get("normalize", True),
-        retry_badcase=True,   # 內建長度守門，擋過度生成垃圾
+        normalize=tts_cfg.get("normalize", False),
+        retry_badcase=False,   # 快速生成；品質由常駐 ASR worker 逐句驗證挑選
     )
     asr_model = tts_cfg.get("asr_model", "large-v3")
-    # 不在 TTS 迴圈內 ASR（避開 torchaudio/PyAV libav 衝突）；QC 用隔離子進程
-    audio, sr, units, results = synthesize_transcript(
-        ctx, backend, transcript.segments, None, log=log)
+    verify_model = tts_cfg.get("asr_verify_model", "medium")
+    # 逐句 ASR 驗證：常駐 worker（whisper 只載一次、獨立進程避 libav 衝突）
+    from autopodcast.audio.asr_worker import AsrWorker
+    log(f"   啟動 ASR 驗證 worker（{verify_model}）…")
+    worker = AsrWorker(model_size=verify_model)
+    try:
+        audio, sr, units, results = synthesize_transcript(
+            ctx, backend, transcript.segments, worker.transcribe, log=log)
+    finally:
+        worker.close()
 
     # 8) 存 wav + 編 mp3
     wav_path = ep_dir / "episode.wav"
@@ -155,11 +162,18 @@ def main() -> int:
     dur = duration_seconds(mp3_path)
     log(f"⑧ 音檔：{mp3_path.name}  長度 {dur:.1f}s")
 
-    # 9) audio_qc：整段 ASR 回轉（隔離子進程）比對逐字稿
+    # 9) audio_qc：逐句驗證統計 + 整段 ASR 回轉（隔離子進程）
     log("⑨ audio_qc：ASR 回轉比對（隔離子進程）…")
     full_norm = normalize_codeswitch(
         "".join(s.text for s in transcript.segments), ctx.pronunciations)
-    qc = {"chunks": len(results)}
+    accepted = sum(1 for r in results if r.accepted)
+    verify_cer = [r.cer for r in results if r.cer >= 0]
+    qc = {"chunks": len(results), "accepted": accepted,
+          "mean_verify_cer": round(sum(verify_cer) / len(verify_cer), 3) if verify_cer else None,
+          "per_chunk": [{"text": r.text, "cer": round(r.cer, 2),
+                         "len_ratio": round(r.len_ratio, 2), "attempts": r.attempts,
+                         "accepted": r.accepted, "asr": r.asr_text} for r in results]}
+    log(f"   逐句驗證：接受 {accepted}/{len(results)}")
     try:
         asr_text = transcribe_isolated(str(wav_path), model_size=asr_model)
         qc["overall_cer"] = round(_cer(full_norm, asr_text), 3)

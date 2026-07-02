@@ -18,15 +18,18 @@ quality_gate:
   max_filler_density: 0.03      # 禁語出現次數 / 總句數 上限
   require_disclaimer: true      # 逐字稿須含免責聲明
   min_segments: 3               # 至少要有幾個 segment
-  max_cer: 0.30                 # audio_qc：每句 ASR 回轉字錯率上限
-  len_ratio_range: [0.7, 1.4]   # audio_qc：長度比可接受範圍
+  # audio_qc：ASR 本身對中英/人名有誤(Tony→劉成),故 CER 放寬只抓「整段亂掉」；
+  # 長度比才是抓「吞句/過度生成」的主訊號。
+  max_cer: 0.55
+  len_ratio_range: [0.6, 1.5]
 
 tts:
   model_id: "openbmb/VoxCPM-0.5B"   # Phase A 實測選定（可改 VoxCPM2）
   inference_timesteps: 30
   cfg_value: 2.0
   normalize: false          # 我們自己用 wetext 展開數字，模型不再重複 TN（避免 retry_badcase 誤判）
-  asr_model: "large-v3"             # audio_qc 驗證用；可換 medium 加速
+  asr_verify_model: "medium"        # 逐句驗證用（常駐 worker，求快）
+  asr_model: "large-v3"             # 最終整段 audio_qc 用（求準）
   max_attempts: 4
 
 audio:
